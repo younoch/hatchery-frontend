@@ -4,6 +4,7 @@ import { defineStore } from 'pinia'
 import { ApiError } from '@/shared/api/apiError'
 import { fetchSyncState } from '@/shared/api/syncStateApi'
 import { fetchTanks } from '@/shared/api/tanksApi'
+import { refreshOwnReadings } from '@/shared/lib/ownReadingsRefresh'
 import { compareMarker } from '@/shared/lib/syncState'
 import type { Tank } from '@/shared/storage/db'
 import { setMarker } from '@/shared/storage/meta'
@@ -68,6 +69,10 @@ export const useTankStore = defineStore('tanks', () => {
       } else if (roles === 'unknown') {
         await setMarker('organizationRoles', state.organizationRoles)
       }
+
+      // A reading of the organization was corrected or deleted: the own readings are read again.
+      // A separate promise, so its failure never marks the tank list as failed.
+      void refreshOwnReadings(state)
 
       failed.value = false
       lastFetchedAt = Date.now()

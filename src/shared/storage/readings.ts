@@ -298,3 +298,33 @@ export async function applyServerReading(item: ReadingItem): Promise<void> {
     if (row?.status === 'synced') await db.readings.put(readingFromServer(item, row.createdById))
   })
 }
+
+
+
+// Ids of the user's own `synced` readings inside the window (`recordedAt` from `from`). Read before
+// the server's pages are fetched: only these can be removed afterwards.
+export async function listSyncedIdsInWindow(userId: string, from: string): Promise<string[]> {
+  const rows = await db.readings.where('createdById').equals(userId).toArray()
+  return rows
+    .filter(row => row.status === 'synced' && row.recordedAt >= from)
+    .map(row => row.id)
+}
+
+// The server's own readings of the window, every page of them. Missing readings are added, `synced`
+// readings with another `updatedAt` are replaced, and a `synced` reading of `syncedBefore` that the
+// server does not have any more is removed. A `pending`, `syncing` or `failed` reading is never
+// touched.
+export async function applyOwnReadingsWindow(
+  items: ReadingItem[],
+  userId: string,
+  syncedBefore: string[],
+): Promise<void> {
+  await addRestoredReadings(items, userId)
+  const onServer = new Set(items.map(item => item.id))
+  const gone = syncedBefore.filter(id => !onServer.has(id))
+  if (gone.length === 0) return
+  await db.transaction('rw', db.readings, async () => {
+    const rows = await db.readings.where('id').anyOf(gone).toArray()
+    await db.readings.bulkDelete(rows.filter(row => row.status === 'synced').map(row => row.id))
+  })
+}
