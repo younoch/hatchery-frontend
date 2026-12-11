@@ -12,8 +12,9 @@ import { getTanks, replaceTanks } from '@/shared/storage/tanks'
 import { useAuthStore } from '@/shared/stores/authStore'
 
 // A refresh that is not forced (the reading form asks for one when it opens) runs at most this
-// often. It is cheap: the tank list itself is fetched only when the server's change marker moved.
-const MIN_INTERVAL_MS = 60_000
+// often. The tank list itself is fetched only when the server's change marker moved, but even the
+// marker check wakes the free-plan server, so it stays rare (owner decision 2026-12-11).
+const MIN_INTERVAL_MS = 10 * 60_000
 
 export const useTankStore = defineStore('tanks', () => {
   const auth = useAuthStore()

@@ -69,7 +69,7 @@
 | 26b | Management: tanks (list, create, rename, activate or deactivate) | done | 2026-11-17 |
 | 26c | Management: roles (the organization's roles and their permissions) | done | 2026-11-17 |
 | 26d | Management entry: the "Management" page opened from the More sheet, one card per permission | done | 2026-11-17 |
-| 29a | Tank refresh: the limit between two non-forced refreshes goes from 1 minute to 10 minutes | not started | - |
+| 29a | Tank refresh: the limit between two non-forced refreshes goes from 1 minute to 10 minutes | done | 2026-12-11 |
 | 29b | Roles: a local copy, refetched only when the `organizationRoles` marker moves | not started | - |
 | 29c | Users: a local copy, refetched after 10 minutes or on refresh until the backend adds a `users` marker (F→B-35) | not started | - |
 | 29d | Organization dashboard: the last answer kept locally per filter, refetched after 10 minutes or on refresh | not started | - |
