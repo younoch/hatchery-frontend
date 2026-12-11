@@ -64,7 +64,7 @@ async function save(): Promise<void> {
   try {
     // The whole list goes to the backend: the keys the screen does not show stay as they are.
     const hidden = current.permissions.filter(key => !isShownPermission(key))
-    roleStore.replace(await updateOrganizationRole(current.id, [...hidden, ...selected.value]))
+    await roleStore.replace(await updateOrganizationRole(current.id, [...hidden, ...selected.value]))
     toast.success('manage.saved')
     done()
   } catch (error) {
@@ -80,9 +80,23 @@ async function save(): Promise<void> {
   }
 }
 
-onMounted(() => {
+onMounted(async () => {
   if (!canUse.value) return
-  // After a reload the store is empty, and the admin role cannot be changed: back to the list.
+  // After a reload the store is empty: read the local copy first (it is checked against the
+  // server only when the 10-minute limit allows).
+  if (!role.value) {
+    try {
+      await roleStore.load()
+    } catch (error) {
+      // Anything that is not an ApiError is a bug: let the global handler report it.
+      if (!(error instanceof ApiError)) throw error
+      if (error.kind === 'session_ended') {
+        await auth.clearSession()
+        return
+      }
+    }
+  }
+  // A role that is still unknown, or the admin role, cannot be changed: back to the list.
   const current = role.value
   if (!current || !current.editable) {
     done()

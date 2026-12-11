@@ -72,7 +72,7 @@
 | 29a | Tank refresh: the limit between two non-forced refreshes goes from 1 minute to 10 minutes | done | 2026-12-11 |
 | 29b-1 | Roles copy: Dexie version 5 (tables `organizationRoles`, `users`, `dashboardCache`), the roles storage functions with their own list marker, the clear functions | done | 2026-12-11 |
 | 29b-2 | Roles copy: `roleStore.load(force)` and the shared `LastUpdatedBar` | done | 2026-12-11 |
-| 29b-3 | Roles copy: `RolesView` and `RoleEditView` read the local copy; a saved role updates it at once | not started | - |
+| 29b-3 | Roles copy: `RolesView` and `RoleEditView` read the local copy; a saved role updates it at once | done | 2026-12-11 |
 | 29b-4 | Roles copy: the role dropdown in `UserCreateView` and `UserEditView` reads the local copy | not started | - |
 | 29c | Users: a local copy, refetched after 10 minutes or on refresh until the backend adds a `users` marker (F→B-35) | not started | - |
 | 29d | Organization dashboard: the last answer kept locally per filter, refetched after 10 minutes or on refresh | not started | - |
