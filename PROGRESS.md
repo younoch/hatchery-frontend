@@ -76,7 +76,7 @@
 | 29b-4 | Roles copy: the role dropdown in `UserCreateView` and `UserEditView` reads the local copy | done | 2026-12-11 |
 | 29c-1 | Users copy: the `users` marker in the sync state schema and the users storage functions with their own list marker | done | 2026-12-11 |
 | 29c-2 | Users copy: `userStore.load(force)` (all pages, replaced after the last), `UsersView` with `LastUpdatedBar`, the edit page and the create form update the copy at once | done | 2026-12-11 |
-| 29d | Organization dashboard: the last answer kept locally per tank and period, refetched after 10 minutes or on refresh | done | 2026-12-11 |
+| 29d | Organization dashboard: the last answer kept locally per tank and period, refetched after 10 minutes or on refresh | in review | - |
 | 30 | Render cold start: wake the server at app start, longer timeouts for the auth calls, a "server is starting" message | not started | - |
 | 27 | Verification pass | not started | - |
 

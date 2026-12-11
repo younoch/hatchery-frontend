@@ -4,6 +4,7 @@ import { liveQuery, type Subscription } from 'dexie'
 import { useI18n } from 'vue-i18n'
 
 import Card from '@/shared/components/Card.vue'
+import LastUpdatedBar from '@/shared/components/LastUpdatedBar.vue'
 import LineChart from '@/shared/components/LineChart.vue'
 import Metric from '@/shared/components/Metric.vue'
 import Field from '@/shared/components/ui/Field.vue'
@@ -12,12 +13,18 @@ import CardList from '@/shared/components/layout/CardList.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import PageBody from '@/shared/components/layout/PageBody.vue'
 import StateMessage from '@/shared/components/layout/StateMessage.vue'
-import { fetchOrganizationLatest } from '@/shared/api/readingsApi'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
 import Button from '@/shared/components/ui/Button.vue'
 import { requireUserId } from '@/shared/composables/useCurrentUserId'
-import { authorName, loadOrganizationReadings } from '@/shared/lib/chart/orgChartData'
+import { useToast } from '@/shared/composables/useToast'
+import { authorName } from '@/shared/lib/chart/orgChartData'
+import {
+  fetchOrgDashboard,
+  isOrgDashboardFresh,
+  readOrgDashboard,
+  type OrgDashboardData,
+} from '@/shared/lib/chart/orgDashboardCache'
 import { formatReadingTime } from '@/shared/lib/datetime'
 import type { OrgReading } from '@/shared/schemas/readingList.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
@@ -30,6 +37,7 @@ const { t, locale } = useI18n()
 const { report } = useErrorStore()
 const tankStore = useTankStore()
 const userId = requireUserId()
+const toast = useToast()
 
 // The user's own readings, from the local data (the last 30 days are kept on the phone).
 const METRIC_INFO: { name: MetricName; labelKey: string; unit: string; digits: number }[] = [
@@ -53,8 +61,12 @@ const data = ref<TankChartData | null>(null)
 const orgReadings = ref<OrgReading[]>([])
 const orgLatest = ref<OrgReading[]>([])
 const authorId = ref('all')
+// `loading`: there is nothing to show yet; `refreshing`: a copy shows while the server is asked.
 const loading = ref(false)
+const refreshing = ref(false)
+const orgCheckedAt = ref<string | null>(null)
 const errorKey = ref<string | null>(null)
+let loadToken = 0 // a newer load (another tank or period) makes an older one stop
 
 // Inactive tanks stay in the list: their history is still worth a look.
 const tankOptions = computed(() =>
@@ -129,32 +141,58 @@ function buildOrgData(from: Date, to: Date): void {
   )
 }
 
-async function loadOrganization(): Promise<void> {
+// Shows one answer of the organization (from the copy or from the server).
+function showOrganization(answer: OrgDashboardData): void {
+  orgReadings.value = answer.readings
+  orgLatest.value = answer.latest
+  orgCheckedAt.value = answer.fetchedAt
+  if (!answer.readings.some(reading => reading.createdBy.id === authorId.value)) {
+    authorId.value = 'all'
+  }
+  const to = new Date(Date.now() + 10 * 60_000)
+  buildOrgData(new Date(to.getTime() - Number(days.value) * 86_400_000), to)
+}
+
+// The copy of this tank and period shows at once. Online, the server is asked again when there is
+// no copy, when the copy is older than 10 minutes, or when `force` (the refresh button). With a
+// copy on screen a failed request is a toast; without one it is the page message.
+async function loadOrganization(force = false): Promise<void> {
   if (!tankId.value) return
+  const token = ++loadToken
+  const id = tankId.value
+  const span = Number(days.value)
+  errorKey.value = null
+  loading.value = false
+  refreshing.value = false
+  const cached = await readOrgDashboard(id, span)
+  if (token !== loadToken) return
+  if (cached) showOrganization(cached)
   if (!navigator.onLine) {
-    errorKey.value = 'manage.needsInternet'
+    if (!cached) errorKey.value = 'manage.needsInternet'
     return
   }
-  loading.value = true
-  errorKey.value = null
-  const to = new Date(Date.now() + 10 * 60_000)
-  const from = new Date(to.getTime() - Number(days.value) * 86_400_000)
+  if (cached && !force && isOrgDashboardFresh(cached.fetchedAt)) return
+  if (cached) refreshing.value = true
+  else loading.value = true
   try {
-    const [readings, latest] = await Promise.all([
-      loadOrganizationReadings(tankId.value, from, to),
-      fetchOrganizationLatest(),
-    ])
-    orgReadings.value = readings
-    orgLatest.value = latest.items
-    authorId.value = 'all'
-    buildOrgData(from, to)
+    const answer = await fetchOrgDashboard(id, span)
+    if (token === loadToken) showOrganization(answer)
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
     if (!(error instanceof ApiError)) throw error
-    if (error.kind === 'session_ended') await auth.clearSession()
-    errorKey.value = error.kind === 'network' ? 'manage.needsInternet' : errorMessageKey(error)
+    if (error.kind === 'session_ended') {
+      await auth.clearSession()
+      return
+    }
+    if (token !== loadToken) return
+    const key = error.kind === 'network' ? 'manage.needsInternet' : errorMessageKey(error)
+    if (cached) toast.error(key)
+    else errorKey.value = key
   } finally {
-    loading.value = false
+    if (token === loadToken) {
+      loading.value = false
+      refreshing.value = false
+    }
   }
 }
 
@@ -167,6 +205,8 @@ function start(): void {
   data.value = null
   if (!tankId.value) return
   if (orgMode.value) {
+    authorId.value = 'all'
+    orgCheckedAt.value = null
     void loadOrganization()
     return
   }
@@ -236,13 +276,19 @@ onBeforeUnmount(() => subscription?.unsubscribe())
         </template>
       </Field>
     </FieldGrid>
+    <LastUpdatedBar
+      v-if="orgMode"
+      :checked-at="orgCheckedAt"
+      :loading="loading || refreshing"
+      @refresh="loadOrganization(true)"
+    />
     <p v-if="loading" class="text-center text-caption text-muted-foreground">
       {{ t('manage.loading') }}
     </p>
     <StateMessage v-else-if="errorKey">
       {{ t(errorKey) }}
       <template #action>
-        <Button @click="loadOrganization">{{ t('manage.retry') }}</Button>
+        <Button @click="loadOrganization(true)">{{ t('manage.retry') }}</Button>
       </template>
     </StateMessage>
     <p v-else-if="data && !hasData" class="text-center text-caption text-muted-foreground">
