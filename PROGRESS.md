@@ -75,8 +75,8 @@
 | 29b-3 | Roles copy: `RolesView` and `RoleEditView` read the local copy; a saved role updates it at once | done | 2026-12-11 |
 | 29b-4 | Roles copy: the role dropdown in `UserCreateView` and `UserEditView` reads the local copy | done | 2026-12-11 |
 | 29c-1 | Users copy: the `users` marker in the sync state schema and the users storage functions with their own list marker | done | 2026-12-11 |
-| 29c-2 | Users copy: `userStore.load(force)` (all pages, replaced after the last), `UsersView` with `LastUpdatedBar`, the edit page and the create form update the copy at once | not started | - |
-| 29d | Organization dashboard: the last answer kept locally per filter, refetched after 10 minutes or on refresh | not started | - |
+| 29c-2 | Users copy: `userStore.load(force)` (all pages, replaced after the last), `UsersView` with `LastUpdatedBar`, the edit page and the create form update the copy at once | done | 2026-12-11 |
+| 29d | Organization dashboard: the last answer kept locally per tank and period, refetched after 10 minutes or on refresh | done | 2026-12-11 |
 | 30 | Render cold start: wake the server at app start, longer timeouts for the auth calls, a "server is starting" message | not started | - |
 | 27 | Verification pass | not started | - |
 
@@ -165,6 +165,7 @@
 - 2026-12-11: Step 29c uses the `users` marker (B→F-41 released it; the 10-minute rule is no longer an interim): the users copy follows the roles rule: it shows at once; online, and when the last check is older than 10 minutes (a refresh button forces it), `GET /sync/state` is read and the list is fetched only when `users` differs; the marker read before the fetch is stored with the list under its own `meta` key (`usersListMarker`) and the time of the last check next to it. Own writes (create, edit, reset) update the copy at once.
 - 2026-12-11: Users scale and paging: a hatchery has at most about 20 staff, perhaps up to 50 later, so the users copy is fetched with `pageSize` 100 and, only if `hasNextPage`, the next pages; the old copy is replaced only after every page arrived (a failure in the middle keeps it); the "load more" button of the users list goes, the list always shows everyone.
 - 2026-12-11: Order of work: finish the pilot logic (Step 29, Step 30), then the deep verification on real phones (Step 27); the UI look work comes after the pilot logic is complete.
+- 2026-12-11: Step 29d details: the organization dashboard keeps one local copy per tank and period (key `org:<tankId>:<days>`); a copy holds every person's readings of that tank and period plus `/readings/organization/latest`, so the person filter works on the copy; the copy shows at once, and the server is asked again when there is no copy, when the copy is older than 10 minutes, or when the refresh button is tapped; with a copy on screen a failed request is a toast, without one it is the page message; offline the copy shows with its time; a copy that no longer fits the schema is ignored and fetched again; the copies go with the rest of the local data; the `readings` marker is not used (it moves only on corrections).
 
 ## Parking lot
 
