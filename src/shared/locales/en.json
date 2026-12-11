@@ -5,7 +5,12 @@
     "close": "Close",
     "decreaseValue": "Decrease value",
     "increaseValue": "Increase value",
-    "toggleLanguage": "Switch language"
+    "toggleLanguage": "Switch language",
+    "refresh": "Refresh",
+    "updating": "Updating…",
+    "notUpdatedYet": "Not updated yet",
+    "lastUpdated": "Last updated {time}",
+    "offlineCopy": "Offline. Saved copy from {time}"
   },
   "device": {
     "mobilePlaceholder": "Mobile view",

@@ -5,7 +5,12 @@
     "close": "বন্ধ করুন",
     "decreaseValue": "মান কমান",
     "increaseValue": "মান বাড়ান",
-    "toggleLanguage": "ভাষা পরিবর্তন করুন"
+    "toggleLanguage": "ভাষা পরিবর্তন করুন",
+    "refresh": "রিফ্রেশ",
+    "updating": "আপডেট হচ্ছে…",
+    "notUpdatedYet": "এখনো আপডেট হয়নি",
+    "lastUpdated": "শেষ আপডেট {time}",
+    "offlineCopy": "অফলাইন। {time}-এর সংরক্ষিত কপি"
   },
   "device": {
     "mobilePlaceholder": "মোবাইল ভিউ",
