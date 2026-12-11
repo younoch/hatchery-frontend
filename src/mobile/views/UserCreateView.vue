@@ -23,6 +23,7 @@ import { generateTemporaryPassword } from '@/shared/lib/tempPassword'
 import { createUserFormSchema } from '@/shared/schemas/createUser.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
 import { useRoleStore } from '@/shared/stores/roleStore'
+import { useUserStore } from '@/shared/stores/userStore'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -32,6 +33,7 @@ const toast = useToast()
 const canCreate = computed(() => auth.canUseOrganization && auth.hasPermission('user:create'))
 
 const roleStore = useRoleStore()
+const userStore = useUserStore()
 const { items: roles } = storeToRefs(roleStore)
 // The roles come from the local copy; the form works as soon as it has roles, while the check
 // against the server runs in the background.
@@ -108,7 +110,7 @@ const onSubmit = handleSubmit(async values => {
   }
   saving.value = true
   try {
-    await createUser({
+    const user = await createUser({
       username: values.username,
       email: values.email,
       ...(values.name ? { name: values.name } : {}),
@@ -116,6 +118,8 @@ const onSubmit = handleSubmit(async values => {
       temporaryPassword: values.temporaryPassword,
     })
     created.value = { username: values.username, password: values.temporaryPassword }
+    // The new user shows in the list at once; the next check puts it in the server's order.
+    await userStore.add(user)
   } catch (error) {
     if (!(error instanceof ApiError)) throw error
     if (error.kind === 'session_ended') {

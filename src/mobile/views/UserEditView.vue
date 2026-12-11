@@ -127,6 +127,8 @@ async function confirmReset(): Promise<void> {
   try {
     await resetUserPassword(current.id, password)
     resetPassword.value = password
+    // The user must change the password at the next login: the copy shows that at once.
+    await userStore.replace({ ...current, mustChangePassword: true })
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
     if (!(error instanceof ApiError)) throw error
@@ -166,7 +168,7 @@ const onSubmit = handleSubmit(async values => {
   }
   saving.value = true
   try {
-    userStore.replace(await updateUser(current.id, changes))
+    await userStore.replace(await updateUser(current.id, changes))
     toast.success('manage.saved')
     done()
   } catch (error) {
@@ -186,9 +188,23 @@ const onSubmit = handleSubmit(async values => {
   }
 })
 
-onMounted(() => {
+onMounted(async () => {
   if (!canWrite.value) return
-  // After a reload the store is empty, and the admin's own account cannot be changed here.
+  // After a reload the store is empty: read the local copy first (it is checked against the
+  // server only when the 10-minute limit allows).
+  if (!user.value) {
+    try {
+      await userStore.load()
+    } catch (error) {
+      // Anything that is not an ApiError is a bug: let the global handler report it.
+      if (!(error instanceof ApiError)) throw error
+      if (error.kind === 'session_ended') {
+        await auth.clearSession()
+        return
+      }
+    }
+  }
+  // An unknown user and the admin's own account cannot be changed here.
   const current = user.value
   if (!current || current.id === auth.user?.id || isOrgAdmin(current)) {
     done()
