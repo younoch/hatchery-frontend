@@ -1,5 +1,8 @@
 import Dexie, { type Table } from 'dexie'
 
+import type { OrganizationRole } from '@/shared/schemas/organizationRole.schema'
+import type { ManagedUser } from '@/shared/schemas/user.schema'
+
 export type SyncStatus = 'pending' | 'syncing' | 'failed' | 'synced'
 
 export interface Reading {
@@ -48,11 +51,34 @@ export interface LocalSession {
   mustChangePassword: boolean
   savedAt: string // ISO, phone clock
 }
+
+// A role of the user's organization, copied from GET /organization-roles. `position` keeps the
+// server's order.
+export interface StoredRole extends OrganizationRole {
+  position: number
+}
+
+// A user of the organization, copied from GET /users (Step 29c). `position` keeps the server's order.
+export interface StoredUser extends ManagedUser {
+  position: number
+}
+
+// One answer of the organization dashboard, kept per filter (`key`) with the time it was fetched
+// (Step 29d). `data` is parsed again with its schema when it is read.
+export interface DashboardCacheEntry {
+  key: string
+  fetchedAt: string // ISO, phone clock
+  data: unknown
+}
+
 class HatcheryDB extends Dexie {
   readings!: Table<Reading, string>
   session!: Table<LocalSession, string>
   tanks!: Table<Tank, string>
   meta!: Table<Meta, string>
+  organizationRoles!: Table<StoredRole, string>
+  users!: Table<StoredUser, string>
+  dashboardCache!: Table<DashboardCacheEntry, string>
 
   constructor() {
     super('hatchery-db')
@@ -81,6 +107,17 @@ class HatcheryDB extends Dexie {
       session: 'key',
       tanks: 'id, position',
       meta: 'key',
+    })
+    // version 5: local copies of rarely changing data (owner decision 2026-12-11). The three
+    // tables come in one upgrade; each one is filled only when its own page is opened.
+    this.version(5).stores({
+      readings: 'id, status, recordedAt, createdById, [createdById+tankId+recordedAt]',
+      session: 'key',
+      tanks: 'id, position',
+      meta: 'key',
+      organizationRoles: 'id, position',
+      users: 'id, position',
+      dashboardCache: 'key',
     })
   }
 }

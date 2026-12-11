@@ -70,7 +70,7 @@
 | 26c | Management: roles (the organization's roles and their permissions) | done | 2026-11-17 |
 | 26d | Management entry: the "Management" page opened from the More sheet, one card per permission | done | 2026-11-17 |
 | 29a | Tank refresh: the limit between two non-forced refreshes goes from 1 minute to 10 minutes | done | 2026-12-11 |
-| 29b-1 | Roles copy: Dexie version 5 (tables `organizationRoles`, `users`, `dashboardCache`), the roles storage functions with their own list marker, the clear functions | not started | - |
+| 29b-1 | Roles copy: Dexie version 5 (tables `organizationRoles`, `users`, `dashboardCache`), the roles storage functions with their own list marker, the clear functions | done | 2026-12-11 |
 | 29b-2 | Roles copy: `roleStore.load(force)` and the shared `LastUpdatedBar` | not started | - |
 | 29b-3 | Roles copy: `RolesView` and `RoleEditView` read the local copy; a saved role updates it at once | not started | - |
 | 29b-4 | Roles copy: the role dropdown in `UserCreateView` and `UserEditView` reads the local copy | not started | - |
