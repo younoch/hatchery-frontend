@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { toTypedSchema } from '@vee-validate/zod'
@@ -17,15 +18,14 @@ import StateMessage from '@/shared/components/layout/StateMessage.vue'
 import StickyActionBar from '@/shared/components/layout/StickyActionBar.vue'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey, fieldMessages } from '@/shared/api/errorKey'
-import { fetchOrganizationRoles } from '@/shared/api/organizationRolesApi'
 import { resetUserPassword, updateUser } from '@/shared/api/usersApi'
 import { useToast } from '@/shared/composables/useToast'
 import { generateTemporaryPassword } from '@/shared/lib/tempPassword'
 import { isOrgAdmin } from '@/shared/lib/userRole'
-import type { OrganizationRole } from '@/shared/schemas/organizationRole.schema'
 import { updateUserFormSchema } from '@/shared/schemas/updateUser.schema'
 import type { ManagedUser, UpdateUserInput } from '@/shared/schemas/user.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
+import { useRoleStore } from '@/shared/stores/roleStore'
 import { useUserStore } from '@/shared/stores/userStore'
 
 const { t } = useI18n()
@@ -39,8 +39,12 @@ const id = computed(() => String(route.params.id))
 const user = computed(() => userStore.find(id.value))
 const canWrite = computed(() => auth.canUseOrganization && auth.hasPermission('user:write'))
 
-const roles = ref<OrganizationRole[]>([])
-const loadingRoles = ref(false)
+const roleStore = useRoleStore()
+const { items: roles } = storeToRefs(roleStore)
+// The roles come from the local copy; the form works as soon as it has roles, while the check
+// against the server runs in the background.
+const rolesLoaded = ref(false)
+const loadingRoles = computed(() => roles.value.length === 0 && !rolesLoaded.value)
 const loadErrorKey = ref<string | null>(null)
 const saving = ref(false)
 
@@ -88,21 +92,25 @@ function fillForm(current: ManagedUser): void {
 }
 
 async function loadRoles(): Promise<void> {
-  if (!navigator.onLine) {
-    loadErrorKey.value = 'manage.needsInternet'
-    return
-  }
-  loadingRoles.value = true
+  rolesLoaded.value = false
   loadErrorKey.value = null
   try {
-    roles.value = await fetchOrganizationRoles()
+    await roleStore.load()
+    if (roles.value.length === 0 && !navigator.onLine) loadErrorKey.value = 'manage.needsInternet'
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
     if (!(error instanceof ApiError)) throw error
-    if (error.kind === 'session_ended') await auth.clearSession()
-    loadErrorKey.value = error.kind === 'network' ? 'manage.needsInternet' : errorMessageKey(error)
+    if (error.kind === 'session_ended') {
+      await auth.clearSession()
+      return
+    }
+    // With a copy the form still works; without one the page says why.
+    if (roles.value.length === 0) {
+      loadErrorKey.value =
+        error.kind === 'network' ? 'manage.needsInternet' : errorMessageKey(error)
+    }
   } finally {
-    loadingRoles.value = false
+    rolesLoaded.value = true
   }
 }
 
