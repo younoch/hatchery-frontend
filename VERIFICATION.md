@@ -24,7 +24,7 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 
 ## Setup (once)
 
-1. Swagger: create the test organization and its admin with a temporary password.
+1. Create the test organization and its admin with a temporary password (the super admin page `/m/super-admin` once Step 33 is built; before that an API client such as curl or Postman, because Swagger is not served in production).
 2. Log in as the admin on Phone A and change the password.
 3. As admin create tanks `Tank A`, `Tank B`, `Tank C`.
 4. As admin create users `staff1` and `staff2` (a role that can create readings) and `manager` (a role with `reading:read-all`); write down their temporary passwords.
@@ -143,6 +143,21 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | I5 | Open the app on a slow connection (DevTools throttling "Slow 3G") | The app stays usable; no false "cannot reach server" for normal calls | | |
 | I6 | Use TalkBack for the login and the reading form | Labels are read; errors are announced | | |
 
+## J. Super admin pages (after Step 33)
+
+| ID | What to do | Expected | Result | Notes |
+| --- | --- | --- | --- | --- |
+| J1 | Log in as the super admin and look through the whole app (More sheet, Management, headers) | No menu, button or link leads to the super admin pages | | |
+| J2 | As the super admin type `/m/super-admin` | The list of organizations opens | | |
+| J3 | As an organization admin and as staff type `/m/super-admin` | Sent to the water page; nothing says such a page exists | | |
+| J4 | Logged out, type `/m/super-admin`, then log in as an organization admin | The login page first, then the water page | | |
+| J5 | Open the list | Every organization shows with its name; the next page loads when there is more than one | | |
+| J6 | Create an organization with valid data | It is created; the temporary password shows once and can be copied; after leaving the page it is gone; the organization is in the list | | |
+| J7 | Create one with an existing name, username or email | The field errors show in the current language | | |
+| J8 | Open the pages offline | "Internet needed"; nothing is cached | | |
+| J9 | Log in on a phone as the new admin with the temporary password | The forced password change, then the app works with no tanks and no users | | |
+| J10 | With an API client and the token of an organization admin call `POST /organizations` | The backend answers 403 | | |
+
 ## Bugs
 
 | ID | Test | What happened | Expected | Status |
@@ -165,5 +180,6 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | G | | | |
 | H | | | |
 | I | | | |
+| J | | | |
 
 Pilot ready: yes / no (all `Fail` closed or accepted, with the owner's decision written here).
