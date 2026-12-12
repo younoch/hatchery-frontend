@@ -1,6 +1,12 @@
 import { z } from 'zod'
 import env from '@/shared/utils/env'
 import { ApiError, parseErrorBody, type ApiErrorKind } from '@/shared/api/apiError'
+import {
+  LONG_TIMEOUT_MS,
+  markServerAnswered,
+  serverMayBeAsleep,
+  watchLongWait,
+} from '@/shared/api/serverStatus'
 import { recordServerTime } from '@/shared/lib/clockSkew'
 import { envelopeSchema } from '@/shared/schemas/auth.schema'
 
@@ -44,6 +50,14 @@ export async function request<T extends z.ZodTypeAny>(
   if (options.body !== undefined) headers['Content-Type'] = 'application/json'
   if (options.accessToken) headers.Authorization = `Bearer ${options.accessToken}`
 
+  // After a long silence the free-plan server may be asleep and needs up to a minute to wake: the
+  // request then waits up to 90 seconds instead of its normal timeout, and the "server is
+  // starting" banner shows if it takes longer than a few seconds (Step 30).
+  const requestedTimeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS
+  const longWait = serverMayBeAsleep()
+  const timeoutMs = longWait ? Math.max(requestedTimeoutMs, LONG_TIMEOUT_MS) : requestedTimeoutMs
+  const stopWatching = longWait ? watchLongWait() : null
+
   const sentAt = Date.now()
   let response: Response
   try {
@@ -52,12 +66,17 @@ export async function request<T extends z.ZodTypeAny>(
       headers,
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
       credentials: 'include',
-      signal: AbortSignal.timeout(options.timeoutMs ?? DEFAULT_TIMEOUT_MS),
+      signal: AbortSignal.timeout(timeoutMs),
     })
   } catch {
     // Offline, DNS failure, CORS failure and timeout all look the same to the caller.
     throw new ApiError('network')
+  } finally {
+    stopWatching?.()
   }
+
+  // Any answer below 500 proves the server is awake (a 5xx may come from a proxy in front of it).
+  if (response.status < 500) markServerAnswered()
 
   const receivedAt = Date.now()
   if (!response.ok) {
