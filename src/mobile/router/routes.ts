@@ -89,6 +89,22 @@ export const mobileRoutes: RouteRecordRaw[] = [
         component: () => import('@/mobile/views/SuperAdminCreateView.vue'),
         meta: { titleKey: 'superAdmin.newTitle', superAdminOnly: true },
       },
+      // Step 34: the role templates, in the same hidden area (`/roles/new` before `/roles/:id`).
+      {
+        path: 'super-admin/roles',
+        component: () => import('@/mobile/views/SuperAdminRolesView.vue'),
+        meta: { titleKey: 'superAdmin.rolesTitle', superAdminOnly: true },
+      },
+      {
+        path: 'super-admin/roles/new',
+        component: () => import('@/mobile/views/SuperAdminRoleFormView.vue'),
+        meta: { titleKey: 'superAdmin.newRole', superAdminOnly: true },
+      },
+      {
+        path: 'super-admin/roles/:id',
+        component: () => import('@/mobile/views/SuperAdminRoleFormView.vue'),
+        meta: { titleKey: 'superAdmin.editRoleTitle', superAdminOnly: true },
+      },
       {
         path: 'manage/tanks/new',
         component: () => import('@/mobile/views/PlaceholderView.vue'),

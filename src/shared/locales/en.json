@@ -30,7 +30,14 @@
     "new": "New organization",
     "noOrganizations": "There are no organizations yet.",
     "organizationName": "Organization name",
-    "created": "The organization was created."
+    "created": "The organization was created.",
+    "rolesTitle": "Role templates",
+    "newRole": "New role template",
+    "editRoleTitle": "Change role template",
+    "roleName": "Role name",
+    "noRoleTemplates": "There are no role templates yet.",
+    "templateHint": "This is a template. The real permissions are per organization; the organization's admin changes them on the roles screen.",
+    "nameTaken": "A role with this name already exists."
   },
   "nav": {
     "waterQuality": "Water Quality",

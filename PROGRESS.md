@@ -83,9 +83,9 @@
 | 33a | Super admin pages: the hidden route `/m/super-admin` (route meta `superAdminOnly`, the router guard, a separate lazy chunk) with an empty page | done | 2026-12-12 |
 | 33b | Super admin pages: the list of organizations | done | 2026-12-12 |
 | 33c | Super admin pages: the form that creates an organization and its admin | done | 2026-12-12 |
-| 34a | Super admin role templates: the roles schema and API (`GET`, `POST /roles`, `PATCH /roles/{id}`) | not started | - |
-| 34b | Super admin role templates: the list and the create form, and the "role templates" button on `/m/super-admin` | not started | - |
-| 34c | Super admin role templates: the edit page (name and permissions; the `admin` template is read only) | not started | - |
+| 34a | Super admin role templates: the roles schema and API (`GET`, `POST /roles`, `PATCH /roles/{id}`) | done | 2026-12-12 |
+| 34b | Super admin role templates: the list and the create form, and the "role templates" button on `/m/super-admin` | done | 2026-12-12 |
+| 34c | Super admin role templates: the edit page (name and permissions; the `admin` template is read only) | done | 2026-12-12 |
 | 27 | Verification pass: the checklist and the results are in `VERIFICATION.md`; the five-day offline test (group H) is started first | in progress | started 2026-12-12 |
 
 ## Decisions log
