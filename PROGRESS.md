@@ -78,7 +78,7 @@
 | 29c-2 | Users copy: `userStore.load(force)` (all pages, replaced after the last), `UsersView` with `LastUpdatedBar`, the edit page and the create form update the copy at once | done | 2026-12-11 |
 | 29d | Organization dashboard: the last answer kept locally per tank and period, refetched after 10 minutes or on refresh | in review | - |
 | 30a | Render cold start: one timeout rule (90 seconds when the server may be asleep) and the `serverStatus` module | done | 2026-12-12 |
-| 30b | Render cold start: `GET /health` at app start and the "server is starting" banner | not started | - |
+| 30b | Render cold start: `GET /health` at app start and the "server is starting" banner | done | 2026-12-12 |
 | 30c | Render cold start: the app opens at once from the local session and the refresh runs in the background | not started | - |
 | 27 | Verification pass | not started | - |
 

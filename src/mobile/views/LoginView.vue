@@ -12,6 +12,7 @@ import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import PageBody from '@/shared/components/layout/PageBody.vue'
 import PageHeader from '@/shared/components/layout/PageHeader.vue'
 import StickyActionBar from '@/shared/components/layout/StickyActionBar.vue'
+import ServerWakingBanner from '@/shared/components/ServerWakingBanner.vue'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
 import { safeRedirect } from '@/shared/lib/safeRedirect'
@@ -56,6 +57,7 @@ const onSubmit = handleSubmit(async values => {
 <template>
   <form novalidate @submit.prevent="onSubmit">
     <PageHeader :title="t('auth.login.title')" />
+    <ServerWakingBanner />
     <PageBody>
       <FieldGrid :cols="1">
         <Field :label="t('auth.login.username')" :error-key="errors.username">

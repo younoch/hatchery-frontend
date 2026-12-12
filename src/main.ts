@@ -8,6 +8,7 @@ import { getInitialLanguage } from '@/shared/composables/useLanguage'
 import { cleanupSyncedReadings, requestPersistentStorage } from '@/shared/storage/readings'
 import { router } from './router'
 import { initPwa } from '@/shared/composables/usePwa'
+import { wakeServer } from '@/shared/api/healthApi'
 import { startSync } from '@/shared/lib/syncRunner'
 import { startTankSync } from '@/shared/lib/tankSync'
 import { useErrorStore } from '@/shared/stores/errorStore'
@@ -30,6 +31,7 @@ window.addEventListener('unhandledrejection', event => {
 i18n.global.locale.value = initialLang
 
 app.mount('#app')
+void wakeServer()
 void requestPersistentStorage()
 void cleanupSyncedReadings()
 startTankSync(router)

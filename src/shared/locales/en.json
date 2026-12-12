@@ -21,7 +21,8 @@
   "network": {
     "online": "Online",
     "offline": "Offline",
-    "offlineBanner": "No internet. Saved entries stay on this phone and sync automatically when you are back online."
+    "offlineBanner": "No internet. Saved entries stay on this phone and sync automatically when you are back online.",
+    "serverWaking": "The server is starting. This can take up to a minute."
   },
   "nav": {
     "waterQuality": "Water Quality",

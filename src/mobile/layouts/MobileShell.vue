@@ -5,6 +5,7 @@ import MobileAppBar from '@/mobile/components/nav/MobileAppBar.vue'
 import BottomTabBar from '@/mobile/components/nav/BottomTabBar.vue'
 import ClearCacheConfirmSheet from '@/shared/components/ClearCacheConfirmSheet.vue'
 import LogoutConfirmSheet from '@/shared/components/LogoutConfirmSheet.vue'
+import ServerWakingBanner from '@/shared/components/ServerWakingBanner.vue'
 import ToastHost from '@/shared/components/ToastHost.vue'
 import { useOnlineStatus } from '@/shared/composables/useOnlineStatus'
 
@@ -25,6 +26,7 @@ const { isOnline } = useOnlineStatus()
       </svg>
       <span>{{ t('network.offlineBanner') }}</span>
     </div>
+    <ServerWakingBanner />
 
     <main class="min-h-[0] flex-1 overflow-y-auto">
       <router-view />
