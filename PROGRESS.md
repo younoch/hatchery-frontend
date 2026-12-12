@@ -80,9 +80,9 @@
 | 30a | Render cold start: one timeout rule (90 seconds when the server may be asleep) and the `serverStatus` module | done | 2026-12-12 |
 | 30b | Render cold start: `GET /health` at app start and the "server is starting" banner | done | 2026-12-12 |
 | 30c | Render cold start: the app opens at once from the local session and the refresh runs in the background | done | 2026-12-12 |
-| 33a | Super admin pages: the hidden route `/m/super-admin` (route meta `superAdminOnly`, the router guard, a separate lazy chunk) with an empty page | not started | - |
-| 33b | Super admin pages: the list of organizations | not started | - |
-| 33c | Super admin pages: the form that creates an organization and its admin | not started | - |
+| 33a | Super admin pages: the hidden route `/m/super-admin` (route meta `superAdminOnly`, the router guard, a separate lazy chunk) with an empty page | done | 2026-12-12 |
+| 33b | Super admin pages: the list of organizations | done | 2026-12-12 |
+| 33c | Super admin pages: the form that creates an organization and its admin | done | 2026-12-12 |
 | 27 | Verification pass: the checklist and the results are in `VERIFICATION.md`; the five-day offline test (group H) is started first | in progress | started 2026-12-12 |
 
 ## Decisions log

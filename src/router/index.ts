@@ -75,5 +75,14 @@ router.beforeEach(async to => {
   if (auth.status === 'authenticated' && isPublic) {
     return '/m/water'
   }
+  // Step 33: the super admin pages are for the super admin only. Anyone else goes to the water
+  // page, as if there were no such page. The backend's 403 is the real protection.
+  if (
+    auth.status === 'authenticated' &&
+    to.meta.superAdminOnly === true &&
+    auth.user?.isSuperAdmin !== true
+  ) {
+    return '/m/water'
+  }
   return true
 })

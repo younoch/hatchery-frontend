@@ -24,6 +24,14 @@
     "offlineBanner": "No internet. Saved entries stay on this phone and sync automatically when you are back online.",
     "serverWaking": "The server is starting. This can take up to a minute."
   },
+  "superAdmin": {
+    "title": "Organizations",
+    "newTitle": "New organization",
+    "new": "New organization",
+    "noOrganizations": "There are no organizations yet.",
+    "organizationName": "Organization name",
+    "created": "The organization was created."
+  },
   "nav": {
     "waterQuality": "Water Quality",
     "dashboard": "Dashboard",

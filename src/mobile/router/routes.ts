@@ -77,6 +77,18 @@ export const mobileRoutes: RouteRecordRaw[] = [
         component: () => import('@/mobile/views/RoleEditView.vue'),
         meta: { titleKey: 'manage.editRoleTitle' },
       },
+      // Step 33: only by typing the URL; nothing links here. The router guard lets in the super
+      // admin only, and each page is its own chunk that a normal user never downloads.
+      {
+        path: 'super-admin',
+        component: () => import('@/mobile/views/SuperAdminView.vue'),
+        meta: { titleKey: 'superAdmin.title', superAdminOnly: true },
+      },
+      {
+        path: 'super-admin/new',
+        component: () => import('@/mobile/views/SuperAdminCreateView.vue'),
+        meta: { titleKey: 'superAdmin.newTitle', superAdminOnly: true },
+      },
       {
         path: 'manage/tanks/new',
         component: () => import('@/mobile/views/PlaceholderView.vue'),
