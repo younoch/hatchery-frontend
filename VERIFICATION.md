@@ -157,6 +157,12 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | J8 | Open the pages offline | "Internet needed"; nothing is cached | | |
 | J9 | Log in on a phone as the new admin with the temporary password | The forced password change, then the app works with no tanks and no users | | |
 | J10 | With an API client and the token of an organization admin call `POST /organizations` | The backend answers 403 | | |
+| J11 | As the super admin open the role templates from the button on `/m/super-admin` | The list shows every template with its permission count; the `admin` template has no edit button | | |
+| J12 | Create a template `staff` (only `reading:create`) and one `manager` (only `reading:read-all`) | Both are created and listed; a name shorter than 2 characters or a duplicate name shows a message | | |
+| J13 | Create an organization after the templates; as its admin open the Roles page and the new user form | Note which roles the organization has (are the templates there?) and whether the user form offers them | | |
+| J14 | Change a template's permissions, then look at an organization created before | Note whether that organization's role changed or not; write the answer into the Step 34 decision | | |
+| J15 | Create a template after an organization exists; look at that organization's Roles page | Note whether the new template shows there | | |
+| J16 | `grep -rn "super-admin" src` | Only `routes.ts` and the `SuperAdmin*View.vue` files | | |
 
 ## Bugs
 
