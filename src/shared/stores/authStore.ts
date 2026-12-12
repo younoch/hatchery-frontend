@@ -4,6 +4,7 @@ import { ApiError } from '@/shared/api/apiError'
 import { httpAuthAdapter } from '@/shared/api/httpAuthAdapter'
 import { getAccessToken, refreshSession, setAccessToken } from '@/shared/api/sessionManager'
 import type { AuthUser, ChangePasswordInput, LoginCredentials } from '@/shared/schemas/auth.schema'
+import type { LocalSession } from '@/shared/storage/db'
 import { clearAllLocalData } from '@/shared/storage/localData'
 import { useRoleStore } from '@/shared/stores/roleStore'
 import { useUserStore } from '@/shared/stores/userStore'
@@ -96,47 +97,57 @@ export const useAuthStore = defineStore('auth', () => {
     await persistSession(me)
   }
 
-  // Restores the session after a reload: the refresh cookie gives a new access token.
-  // session_ended means log in again; any other error (offline, server) is rethrown so the
-  // caller can decide (20d adds the offline local session).
-  async function bootstrap(): Promise<void> {
+  // The user as the phone knows it from the last login (the name and role name are not stored).
+  function userFromLocal(local: LocalSession): AuthUser {
+    return {
+      id: local.userId,
+      username: local.username,
+      name: null,
+      organizationId: local.organizationId,
+      roleName: null,
+      permissions: local.permissions,
+      isSuperAdmin: local.isSuperAdmin,
+      mustChangePassword: local.mustChangePassword,
+    }
+  }
+
+  // Asks the server for the user: the refresh cookie gives a new access token. 'ended': the
+  // server says the session is over, so everything is cleared (forced logout). 'unreachable':
+  // offline, server down or throttled, so nothing changes. Any other error is rethrown.
+  async function restoreFromServer(): Promise<'restored' | 'ended' | 'unreachable'> {
     try {
       const token = getAccessToken() ?? (await refreshSession())
       const me = await httpAuthAdapter.fetchMe(token)
       setSession(me)
       await persistSession(me)
+      return 'restored'
     } catch (error) {
-      if (
-        error instanceof ApiError &&
-        (error.kind === 'session_ended' || error.kind === 'unauthorized')
-      ) {
+      if (!(error instanceof ApiError)) throw error
+      if (error.kind === 'session_ended' || error.kind === 'unauthorized') {
         await clearSession()
-        return
+        return 'ended'
       }
-      // Offline, server down or throttled (429): fall back to the local session if there is one.
-      if (
-        error instanceof ApiError &&
-        (error.kind === 'network' || error.kind === 'server' || error.kind === 'throttled')
-      ) {
-        const local = await getLocalSession()
-        if (local) {
-          setSession({
-            id: local.userId,
-            username: local.username,
-            name: null,
-            organizationId: local.organizationId,
-            roleName: null,
-            permissions: local.permissions,
-            isSuperAdmin: local.isSuperAdmin,
-            mustChangePassword: local.mustChangePassword,
-          })
-          return
-        }
-        status.value = 'anonymous'
-        return
+      if (error.kind === 'network' || error.kind === 'server' || error.kind === 'throttled') {
+        return 'unreachable'
       }
       throw error
     }
+  }
+
+  // Starts the app after a reload. With a local session the app opens at once from it (as it
+  // does offline) and the refresh and the user fetch run in the background, so a sleeping
+  // server does not hold the screen (Step 30c); a session that the server ended later is a
+  // forced logout, and tankSync sends the user to the login page. Without a local session
+  // (first login, a user who must change the password) the server is asked first.
+  async function bootstrap(): Promise<void> {
+    const local = await getLocalSession()
+    if (local) {
+      setSession(userFromLocal(local))
+      void restoreFromServer()
+      return
+    }
+    const result = await restoreFromServer()
+    if (result === 'unreachable') status.value = 'anonymous'
   }
 
   // Logout needs the server, like login. If the call fails (offline, server down, throttled) the

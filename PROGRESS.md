@@ -79,7 +79,7 @@
 | 29d | Organization dashboard: the last answer kept locally per tank and period, refetched after 10 minutes or on refresh | in review | - |
 | 30a | Render cold start: one timeout rule (90 seconds when the server may be asleep) and the `serverStatus` module | done | 2026-12-12 |
 | 30b | Render cold start: `GET /health` at app start and the "server is starting" banner | done | 2026-12-12 |
-| 30c | Render cold start: the app opens at once from the local session and the refresh runs in the background | not started | - |
+| 30c | Render cold start: the app opens at once from the local session and the refresh runs in the background | done | 2026-12-12 |
 | 27 | Verification pass | not started | - |
 
 ## Decisions log
