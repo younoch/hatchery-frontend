@@ -85,6 +85,9 @@ onMounted(() => {
       <Button variant="secondary" @click="router.push('/m/super-admin/new')">
         {{ t('superAdmin.new') }}
       </Button>
+      <Button variant="secondary" @click="router.push('/m/super-admin/roles')">
+        {{ t('superAdmin.rolesTitle') }}
+      </Button>
       <p
         v-if="items.length === 0 && (!ready || loading)"
         class="text-center text-caption text-muted-foreground"
