@@ -4,7 +4,8 @@
 | --- | --- | --- | --- |
 | Button | src/shared/components/ui/Button.vue | Primary, red-outline (cancel), and secondary actions, with a compact small variant for inline actions. | variant: `primary` / `red-outline` / `secondary`; size: `default` / `sm`; default slot; forwarded native button attributes |
 | Field | src/shared/components/ui/Field.vue | Label, hint, translated error text and slot-driven form wrapper. | id, label, hint, errorKey, errorParams, required, class, labelClass, contentClass, slot props `id`, `errorId`, `hasError` ; slot `chip` (shown in the label row in place of hint when provided) |
-| Input | src/shared/components/ui/Input.vue | Base input with optional static unit suffix and focus/error styling. | id, type, invalid, unit, errorId, inputmode, class, inputClass, v-model |
+| Input | src/shared/components/ui/Input.vue | Base input with optional static unit suffix, a `suffix` slot and focus/error styling. | id, type, invalid, unit, errorId, inputmode, class, inputClass, v-model; slot suffix |
+| PasswordInput | src/shared/components/ui/PasswordInput.vue | Input for passwords with an eye button that shows or hides the typed text; hidden at first and again when the app goes to the background. Used on the login and change-password pages; generated temporary passwords stay visible. | id, invalid, errorId, v-model; other attributes go to the input |
 | Select | src/shared/components/ui/Select.vue | Reka UI Select with a compact trigger, accessible popup, error styling, and placeholder support. | id, options, placeholder, invalid, errorId, disabled, class, v-model |
 | Card | src/shared/components/Card.vue | Padded, bordered card surface for individual content groups. | default slot |
 | Metric | src/shared/components/Metric.vue | Compact label, value, and optional unit; formats Bengali digits as English digits. | label, value, unit |

@@ -86,6 +86,7 @@
 | 34a | Super admin role templates: the roles schema and API (`GET`, `POST /roles`, `PATCH /roles/{id}`) | done | 2026-12-12 |
 | 34b | Super admin role templates: the list and the create form, and the "role templates" button on `/m/super-admin` | done | 2026-12-12 |
 | 34c | Super admin role templates: the edit page (name and permissions; the `admin` template is read only) | done | 2026-12-12 |
+| 35 | Password fields: an eye button that shows or hides the typed password (login and change password pages) | done | 2026-12-13 |
 | 27 | Verification pass: the checklist and the results are in `VERIFICATION.md`; the five-day offline test (group H) is started first | in progress | started 2026-12-12 |
 
 ## Decisions log

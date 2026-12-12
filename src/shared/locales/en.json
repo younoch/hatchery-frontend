@@ -10,7 +10,9 @@
     "updating": "Updating…",
     "notUpdatedYet": "Not updated yet",
     "lastUpdated": "Last updated {time}",
-    "offlineCopy": "Offline. Saved copy from {time}"
+    "offlineCopy": "Offline. Saved copy from {time}",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "device": {
     "mobilePlaceholder": "Mobile view",

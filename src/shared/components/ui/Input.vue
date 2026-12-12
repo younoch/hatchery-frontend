@@ -62,6 +62,7 @@ const wrapperClasses = computed(() =>
     <span v-if="unit" class="mr-s-3 shrink-0 text-label font-medium text-muted-foreground">
       {{ unit }}
     </span>
+    <slot name="suffix" />
   </div>
 </template>
 

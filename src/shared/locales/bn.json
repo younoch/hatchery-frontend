@@ -10,7 +10,9 @@
     "updating": "আপডেট হচ্ছে…",
     "notUpdatedYet": "এখনো আপডেট হয়নি",
     "lastUpdated": "শেষ আপডেট {time}",
-    "offlineCopy": "অফলাইন। {time}-এর সংরক্ষিত কপি"
+    "offlineCopy": "অফলাইন। {time}-এর সংরক্ষিত কপি",
+    "showPassword": "পাসওয়ার্ড দেখান",
+    "hidePassword": "পাসওয়ার্ড লুকান"
   },
   "device": {
     "mobilePlaceholder": "মোবাইল ভিউ",

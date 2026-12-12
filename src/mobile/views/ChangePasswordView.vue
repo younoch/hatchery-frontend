@@ -7,7 +7,7 @@ import { useForm } from 'vee-validate'
 
 import Button from '@/shared/components/ui/Button.vue'
 import Field from '@/shared/components/ui/Field.vue'
-import Input from '@/shared/components/ui/Input.vue'
+import PasswordInput from '@/shared/components/ui/PasswordInput.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import PageBody from '@/shared/components/layout/PageBody.vue'
 import PageHeader from '@/shared/components/layout/PageHeader.vue'
@@ -76,19 +76,19 @@ const { requestLogout } = useLogout()
       <FieldGrid :cols="1">
         <Field :label="t('auth.changePassword.current')" :error-key="errors.currentPassword">
           <template #default="{ id, errorId, hasError }">
-            <Input :id="id" v-model="currentPassword" type="password" autocomplete="current-password"
+            <PasswordInput :id="id" v-model="currentPassword" autocomplete="current-password"
               :invalid="hasError" :error-id="errorId" />
           </template>
         </Field>
         <Field :label="t('auth.changePassword.new')" :error-key="errors.newPassword">
           <template #default="{ id, errorId, hasError }">
-            <Input :id="id" v-model="newPassword" type="password" autocomplete="new-password" :invalid="hasError"
+            <PasswordInput :id="id" v-model="newPassword" autocomplete="new-password" :invalid="hasError"
               :error-id="errorId" />
           </template>
         </Field>
         <Field :label="t('auth.changePassword.confirm')" :error-key="errors.confirmPassword">
           <template #default="{ id, errorId, hasError }">
-            <Input :id="id" v-model="confirmPassword" type="password" autocomplete="new-password" :invalid="hasError"
+            <PasswordInput :id="id" v-model="confirmPassword" autocomplete="new-password" :invalid="hasError"
               :error-id="errorId" />
           </template>
         </Field>

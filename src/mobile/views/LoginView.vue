@@ -8,6 +8,7 @@ import { useForm } from 'vee-validate'
 import Button from '@/shared/components/ui/Button.vue'
 import Field from '@/shared/components/ui/Field.vue'
 import Input from '@/shared/components/ui/Input.vue'
+import PasswordInput from '@/shared/components/ui/PasswordInput.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import PageBody from '@/shared/components/layout/PageBody.vue'
 import PageHeader from '@/shared/components/layout/PageHeader.vue'
@@ -68,7 +69,7 @@ const onSubmit = handleSubmit(async values => {
         </Field>
         <Field :label="t('auth.login.password')" :error-key="errors.password">
           <template #default="{ id, errorId, hasError }">
-            <Input :id="id" v-model="password" type="password" autocomplete="current-password" :invalid="hasError"
+            <PasswordInput :id="id" v-model="password" autocomplete="current-password" :invalid="hasError"
               :error-id="errorId" />
           </template>
         </Field>
