@@ -15,6 +15,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 | Local copies, cold start | 29 (tanks, roles, users, dashboard), 30 (Render) |
 | Hidden super admin pages, role templates | 33, 34 |
 | Password eye button | 35 |
+| Refresh retry after a lost answer | 36 |
 
 ## Open
 
@@ -40,7 +41,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 - Permission keys: `user:read user:create user:write user:reset-password organization-role:write tank:create tank:write reading:create reading:read-all`. Password rules (6 to 72 characters, letter and digit) belong to the backend.
 
 **Auth and session**
-- Access token in memory only (15 minutes). Refresh cookie: httpOnly, path `/auth/refresh`, 14 days, sliding. One refresh at a time (single in-flight promise plus a Web Lock across tabs). A 401 on login is `invalid_credentials`; on refresh `session_ended`; on another call `unauthorized` (one refresh, one retry). A network error during a refresh keeps the token. The backend accepts the previous refresh token once for 30 seconds after a rotation; a second use, or any use after the window, answers 401 `session_revoked` and ends the session, so after an aborted refresh the client must retry at once, not wait.
+- Access token in memory only (15 minutes). Refresh cookie: httpOnly, path `/auth/refresh`, 14 days, sliding. One refresh at a time (single in-flight promise plus a Web Lock across tabs). A 401 on login is `invalid_credentials`; on refresh `session_ended`; on another call `unauthorized` (one refresh, one retry). A network error during a refresh keeps the token. The backend accepts the previous refresh token once for 30 seconds after a rotation; a second use, or any use after the window, answers 401 `session_revoked` and ends the session, so after an aborted refresh the client retries once at once (Step 36) and never waits.
 - The app opens at once from the local session (as it does offline); the refresh and `/users/me` run in the background. Without a local session the login page opens at once.
 - A forced logout (refresh fails, `user_inactive`, login elsewhere, password reset elsewhere) clears all local data including unsent readings. Accepted for the pilot.
 - Logout is online only; it runs a sync first and warns "N unsent readings will be deleted" (pending plus failed). The clear-cache button (More sheet) keeps the session and carries the same warning.
@@ -85,7 +86,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 - Move the offline banner in `MobileShell` to `NoticeBanner`.
 - `SummaryCard` is promised in `COMPONENTS.md` rules but may not exist: check.
 - `routes.ts` has a dead duplicate placeholder route `manage/tanks/new` at the end; remove it.
-- A refresh response lost on the way ends the session when the next refresh comes more than 30 seconds later (the backend grace window): Step 36 retries at once (owner decision pending).
+- If the first refresh and its immediate retry both lose the answer, the next try is a second use of the old token and ends the session (rare; the backend grace window allows one reuse).
 - An organization admin cannot add a role to an existing organization (templates are copied only when the organization is created). Decide before the pilot whether `admin`, `manager` and `staff` are enough.
 - No forgot-password screen yet (the backend has the endpoints; decide where the email link lands).
 - Wrap each route view in `ErrorBoundary`.

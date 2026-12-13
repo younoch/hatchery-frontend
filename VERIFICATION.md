@@ -95,6 +95,8 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | E2 | Admin resets the password of `staff1`; use `staff1`'s phone | Forced logout at the next server call; the temporary password leads to the forced change screen | | |
 | E3 | Installed app and Chrome tab open together; log out in one | The other ends its session at its next server call | | |
 | E4 | Reload the installed app and a Chrome tab at the same moment, several times | The session survives (the lock serializes the refresh); note any forced logout | | |
+| E5 | With DevTools (`chrome://inspect`) block the request URL `/api/auth/refresh`, then reload the app | Two refresh requests go out one right after the other and both fail; the app stays open from the local session; after unblocking and reloading the session is restored | | |
+| E6 | Switch on flight mode and reload the app | Only one refresh attempt (no retry while offline); the app opens from the local session | | |
 
 ## F. Management (admin)
 
