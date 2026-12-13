@@ -5,7 +5,7 @@ import { extent } from 'd3-array'
 import { scaleLinear, scaleTime } from 'd3-scale'
 import { line } from 'd3-shape'
 
-import type { ChartPoint } from '@/shared/lib/chart/chartData'
+import type { ChartColor, ChartPoint } from '@/shared/lib/chart/chartData'
 
 // A line chart of one metric over time. D3 does the maths (scales and the line), Vue draws the SVG.
 // Tapping a point shows its value and time above the chart; the newest point shows by default.
@@ -17,9 +17,19 @@ const props = withDefaults(
     label: string
     unit?: string
     digits?: number
+    color?: ChartColor // line, points and label dot; defaults to primary
   }>(),
-  { unit: '', digits: 1 }
+  { unit: '', digits: 1, color: 'primary' }
 )
+
+// Literal class strings so Tailwind's scanner sees every variant.
+const COLOR_CLASSES: Record<ChartColor, { stroke: string; fill: string; dot: string }> = {
+  primary: { stroke: 'stroke-primary', fill: 'fill-primary', dot: 'bg-primary' },
+  success: { stroke: 'stroke-success', fill: 'fill-success', dot: 'bg-success' },
+  warning: { stroke: 'stroke-warning', fill: 'fill-warning', dot: 'bg-warning' },
+  danger: { stroke: 'stroke-danger', fill: 'fill-danger', dot: 'bg-danger' },
+}
+const colors = computed(() => COLOR_CLASSES[props.color])
 
 const { locale } = useI18n()
 
@@ -85,7 +95,10 @@ const authorText = computed(() => selected.value?.author ?? '')
 <template>
   <div>
     <div class="flex items-baseline justify-between gap-s-2">
-      <p class="text-caption font-medium text-muted-foreground">{{ label }}</p>
+      <p class="flex items-center gap-s-1 text-caption font-medium text-muted-foreground">
+        <span class="size-2 shrink-0 rounded-full" :class="colors.dot" aria-hidden="true" />
+        {{ label }}
+      </p>
       <p class="text-body font-semibold text-foreground">{{ valueText }}</p>
     </div>
     <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
@@ -134,7 +147,7 @@ const authorText = computed(() => selected.value?.author ?? '')
           :d="path"
           fill="none"
           pathLength="1"
-          class="chart-line stroke-primary"
+          :class="['chart-line', colors.stroke]"
           stroke-width="2"
           stroke-linejoin="round"
           stroke-linecap="round"
@@ -145,8 +158,10 @@ const authorText = computed(() => selected.value?.author ?? '')
             :cy="y(point.value)"
             r="3.5"
             stroke-width="1.5"
-            class="stroke-primary"
-            :class="selected?.readingId === point.readingId ? 'fill-primary' : 'fill-card'"
+            :class="[
+              colors.stroke,
+              selected?.readingId === point.readingId ? colors.fill : 'fill-card',
+            ]"
           />
           <circle
             :cx="x(point.time)"

@@ -29,7 +29,12 @@ import {
 import { formatReadingTime } from '@/shared/lib/datetime'
 import type { OrgReading } from '@/shared/schemas/readingList.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
-import { buildTankChartData, type Metric as MetricName, type TankChartData } from '@/shared/lib/chart/chartData'
+import {
+  buildTankChartData,
+  type ChartColor,
+  type Metric as MetricName,
+  type TankChartData,
+} from '@/shared/lib/chart/chartData'
 import { listOwnReadingsForChart } from '@/shared/storage/readings'
 import { useErrorStore } from '@/shared/stores/errorStore'
 import { useTankStore } from '@/shared/stores/tankStore'
@@ -41,11 +46,11 @@ const userId = requireUserId()
 const toast = useToast()
 
 // The user's own readings, from the local data (the last 30 days are kept on the phone).
-const METRIC_INFO: { name: MetricName; labelKey: string; unit: string; digits: number }[] = [
-  { name: 'ph', labelKey: 'water.ph', unit: '', digits: 2 },
-  { name: 'temperatureC', labelKey: 'water.temperature', unit: '°C', digits: 1 },
-  { name: 'salinityPpt', labelKey: 'water.salinity', unit: 'ppt', digits: 1 },
-  { name: 'oxygenMgL', labelKey: 'water.oxygen', unit: 'mg/L', digits: 2 },
+const METRIC_INFO: { name: MetricName; labelKey: string; unit: string; digits: number; color: ChartColor }[] = [
+  { name: 'ph', labelKey: 'water.ph', unit: '', digits: 2, color: 'primary' },
+  { name: 'temperatureC', labelKey: 'water.temperature', unit: '°C', digits: 1, color: 'warning' },
+  { name: 'salinityPpt', labelKey: 'water.salinity', unit: 'ppt', digits: 1, color: 'success' },
+  { name: 'oxygenMgL', labelKey: 'water.oxygen', unit: 'mg/L', digits: 2, color: 'danger' },
 ]
 
 const auth = useAuthStore()
@@ -250,7 +255,7 @@ onBeforeUnmount(() => subscription?.unsubscribe())
 <template>
   <StateMessage v-if="emptyKey">{{ t(emptyKey) }}</StateMessage>
   <PageBody v-else>
-    <FieldGrid :cols="2">
+    <FieldGrid :cols="orgMode ? 3 : 2">
       <Field :label="t('dashboard.tank')">
         <template #default="{ id, errorId, hasError }">
           <Select
@@ -333,6 +338,7 @@ onBeforeUnmount(() => subscription?.unsubscribe())
             :label="t(info.labelKey)"
             :unit="info.unit"
             :digits="info.digits"
+            :color="info.color"
           />
         </Card>
       </li>

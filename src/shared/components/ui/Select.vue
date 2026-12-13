@@ -64,7 +64,9 @@ const itemClasses =
       :aria-invalid="invalid || undefined"
       :aria-describedby="errorId"
     >
-      <SelectValue :placeholder="placeholder">{{ selectedLabel }}</SelectValue>
+      <SelectValue :placeholder="placeholder" class="min-w-0 truncate">{{
+        selectedLabel
+      }}</SelectValue>
       <svg
         viewBox="0 0 24 24"
         class="h-4 w-4 shrink-0 text-muted-foreground"

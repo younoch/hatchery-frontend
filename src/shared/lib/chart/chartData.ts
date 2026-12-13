@@ -3,6 +3,10 @@
 export const METRICS = ['ph', 'temperatureC', 'salinityPpt', 'oxygenMgL'] as const
 export type Metric = (typeof METRICS)[number]
 
+// Categorical chart colors, one per metric. Token names only (no hex), mapped to Tailwind
+// classes inside LineChart. Kept separate from the sync/read-range color tokens.
+export type ChartColor = 'primary' | 'success' | 'warning' | 'danger'
+
 export interface ChartPoint {
   time: Date // recordedAt
   value: number
