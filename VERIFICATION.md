@@ -153,15 +153,15 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | J4 | Logged out, type `/m/super-admin`, then log in as an organization admin | The login page first, then the water page | | |
 | J5 | Open the list | Every organization shows with its name; the next page loads when there is more than one | | |
 | J6 | Create an organization with valid data | It is created; the temporary password shows once and can be copied; after leaving the page it is gone; the organization is in the list | | |
-| J7 | Create one with an existing name, username or email | The field errors show in the current language | | |
+| J7 | Create one with an existing username, then with an existing email, then with an existing organization name | The username and the email errors show next to their own fields in the current language; the same organization name is accepted (names are not unique) | | |
 | J8 | Open the pages offline | "Internet needed"; nothing is cached | | |
 | J9 | Log in on a phone as the new admin with the temporary password | The forced password change, then the app works with no tanks and no users | | |
 | J10 | With an API client and the token of an organization admin call `POST /organizations` | The backend answers 403 | | |
 | J11 | As the super admin open the role templates from the button on `/m/super-admin` | The list shows every template with its permission count; the `admin` template has no edit button | | |
-| J12 | Create a template `staff` (only `reading:create`) and one `manager` (only `reading:read-all`) | Both are created and listed; a name shorter than 2 characters or a duplicate name shows a message | | |
-| J13 | Create an organization after the templates; as its admin open the Roles page and the new user form | Note which roles the organization has (are the templates there?) and whether the user form offers them | | |
-| J14 | Change a template's permissions, then look at an organization created before | Note whether that organization's role changed or not; write the answer into the Step 34 decision | | |
-| J15 | Create a template after an organization exists; look at that organization's Roles page | Note whether the new template shows there | | |
+| J12 | Open the templates, then create one with a new name (for example `field-lead`, only `reading:create`) and try the name `staff` again | `admin`, `manager` and `staff` are already there (seeded); the new one is created and listed; `staff` again and a name shorter than 2 characters show a message next to the name | | |
+| J13 | Create an organization after the templates; as its admin open the Roles page and the new user form | Every template, including `field-lead`, is in the organization (copy-on-create); the user form offers them | | |
+| J14 | Change the permissions of `field-lead`, then look at an organization created before | That organization's role is unchanged | | |
+| J15 | Create a template after an organization exists; look at that organization's Roles page | The new template does not show there | | |
 | J16 | `grep -rn "super-admin" src` | Only `routes.ts` and the `SuperAdmin*View.vue` files | | |
 
 ## Bugs
