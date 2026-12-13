@@ -12,14 +12,12 @@ Built one small step at a time, with a review after every step. The current step
 
 | File | What it is |
 |---|---|
-| [`hatchery-frontend-plan-en.md`](./hatchery-frontend-plan-en.md) | The plan: architecture, offline behavior, security, API conventions, closed decisions. |
-| [`hatchery-water-entry.html`](./hatchery-water-entry.html) | Clickable visual prototype. Open it in a browser. It is a design reference, not production code. |
-| [`AGENTS.md`](./AGENTS.md) | Working instructions for an AI assistant: reading order, the step loop, hard rules, the step list. |
-| [`PROGRESS.md`](./PROGRESS.md) | Which steps are done, decisions log, parking lot. |
+| [`AGENTS.md`](./AGENTS.md) | How to work on this repo: working rules, hard rules, code map. |
+| [`PROGRESS.md`](./PROGRESS.md) | Status, standing decisions, what is open, parking lot. |
 | [`COMPONENTS.md`](./COMPONENTS.md) | Catalog of the shared components. Check it before building any UI. |
 | [`COORDINATION.md`](./COORDINATION.md) | Temporary frontend-backend log of requests, questions and notices. Identical in both repos and deleted when the project ends. It is not the API contract: the contract is the backend `progress.md` and Swagger. |
 
-Where the plan and the prototype differ on visual details (spacing, sizes, layout), the prototype wins. `AGENTS.md` lists the known differences. For anything backend-related, the backend `progress.md` and `COORDINATION.md` win over the plan.
+For anything backend-related, the backend `progress.md`, `openapi.json` and `COORDINATION.md` win over `PROGRESS.md`.
 
 ## Tech stack
 
