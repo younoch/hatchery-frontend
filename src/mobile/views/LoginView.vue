@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { toTypedSchema } from '@vee-validate/zod'
@@ -38,6 +38,18 @@ const [username] = defineField('username', config)
 const [password] = defineField('password', config)
 
 const submitting = ref(false)
+
+// The app starts without waiting for the server (Step 37). If the server then confirms a valid
+// session (for example a user who still has to change the password and reloaded the page), the
+// login page leaves by itself; a login typed by hand does its own redirect.
+watch(
+  () => auth.status,
+  status => {
+    if (status === 'authenticated' && !submitting.value) {
+      void router.replace(safeRedirect(route.query.redirect))
+    }
+  }
+)
 
 const onSubmit = handleSubmit(async values => {
   toast.dismiss()

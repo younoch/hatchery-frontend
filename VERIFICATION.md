@@ -9,7 +9,7 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 - Use a **separate test organization**, never the pilot one.
 - Result column: `Pass`, `Fail` (add a bug id) or `Skip` (say why). Write what really happened when it differs from "Expected", even if the test passes.
 - Do not fix anything during the run. A failure becomes a bug in the Bugs list. Anything about looks (spacing, colors, wording) goes to the UI notes list, not to Bugs.
-- Run the tests in a group in order; later tests use the data of earlier ones. Group H takes five days: start it first and run the other groups meanwhile.
+- Run the tests in a group in order; later tests use the data of earlier ones. Group H: the five-day test is skipped (owner decision 2026-12-14, a phone cannot stay offline for days); H4 to H6 replace it.
 
 ## Run log
 
@@ -70,7 +70,7 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | C5 | Save online | The reading shows `pending`, then `synced`; it appears in Swagger `GET /readings` | | |
 | C6 | Flight mode: record 5 readings for two tanks, then go online | All sync by themselves; each shows once in Swagger (no duplicates) | | |
 | C7 | Record 3 readings offline, then switch the connection on and off quickly several times | No duplicates and none lost | | |
-| C8 | Record 25 readings offline (chunks of 20), go online | They sync in 2 chunks (DevTools Network); all `synced`; no duplicates | | |
+| C8 | Record 65 readings offline (chunks of 20; it stands in for a long offline stretch), go online | They sync in 4 chunks (20, 20, 20, 5; DevTools Network); all `synced`; no duplicates; the sync limit (30 per minute) is not hit | | |
 | C9 | Offline: record a reading for Tank B; as admin set Tank B inactive; go online | Note what happens (synced, or failed with a reason). If it fails: a fixable reason opens the edit mode with the same id; a delete-only reason offers delete with a confirmation. The reading never disappears silently | | |
 | C10 | Set the phone clock 10 minutes ahead, open the form | A clock warning shows in the form and does not block saving; set the clock back | | |
 | C11 | Record readings around midnight (or edit the time to just before and just after midnight) | The history and the dashboards group by `recordedAt`, so each reading is on the right day | | |
@@ -129,10 +129,12 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 
 | ID | What to do | Expected | Result | Notes |
 | --- | --- | --- | --- | --- |
-| H1 | Day 1: log in on Phone C (online), switch on flight mode, record readings | Works offline | | |
-| H2 | Days 2 to 5: record readings every day, stay offline, open the app each day | It opens from the local session every time; readings stay `pending`; nothing is lost | | |
-| H3 | Day 5: go online | The refresh succeeds (14-day sliding cookie); the queue syncs in chunks; all `synced`; no duplicates; the last 30 days of the history restore | | |
+| H1 | Day 1: log in on Phone C (online), switch on flight mode, record readings | Works offline | Skip | Five-day test skipped (owner decision 2026-12-14) |
+| H2 | Days 2 to 5: record readings every day, stay offline, open the app each day | It opens from the local session every time; readings stay `pending`; nothing is lost | Skip | Five-day test skipped (owner decision 2026-12-14) |
+| H3 | Day 5: go online | The refresh succeeds (14-day sliding cookie); the queue syncs in chunks; all `synced`; no duplicates; the last 30 days of the history restore | Skip | Five-day test skipped (owner decision 2026-12-14) |
 | H4 | Access token: stay offline for 20+ minutes, record, go online | A refresh happens first, then the sync | | |
+| H5 | In the evening log in on Phone C online, switch on flight mode, record readings in the evening and the next morning, go online in the morning | The app opens from the local session; the readings stay `pending`; then one refresh, then they sync; all `synced`; no duplicates | | |
+| H6 | With DevTools (`chrome://inspect`) run `navigator.storage.persisted()` in the console of the installed app | `true`; if `false` write it here, it means Android may remove the local data when storage is low | | |
 
 ## I. Checks of the app and its limits
 
@@ -191,3 +193,8 @@ Results are written in this file; a short summary goes to `PROGRESS.md`.
 | J | | | |
 
 Pilot ready: yes / no (all `Fail` closed or accepted, with the owner's decision written here).
+
+## Changes from use
+
+| 2026-12-14 | Login page held until the sleeping server answers | bug (blocker) | fixed in Step 37 |
+| 2026-12-14 | Dashboard charts look too plain and have no animation | UI request | being designed (Step 38) |

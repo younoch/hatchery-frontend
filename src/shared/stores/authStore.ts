@@ -114,17 +114,21 @@ export const useAuthStore = defineStore('auth', () => {
   // Asks the server for the user: the refresh cookie gives a new access token. 'ended': the
   // server says the session is over, so everything is cleared (forced logout). 'unreachable':
   // offline, server down or throttled, so nothing changes. Any other error is rethrown.
-  async function restoreFromServer(): Promise<'restored' | 'ended' | 'unreachable'> {
+  // `quiet` is for the start without a local session: the login page is already open, so the
+  // answer must not disturb it. A user who is signed in by then (a login typed by hand) is left
+  // alone, and a session that is over clears nothing.
+  async function restoreFromServer(quiet = false): Promise<'restored' | 'ended' | 'unreachable'> {
     try {
       const token = getAccessToken() ?? (await refreshSession())
       const me = await httpAuthAdapter.fetchMe(token)
+      if (quiet && status.value === 'authenticated') return 'restored'
       setSession(me)
       await persistSession(me)
       return 'restored'
     } catch (error) {
       if (!(error instanceof ApiError)) throw error
       if (error.kind === 'session_ended' || error.kind === 'unauthorized') {
-        await clearSession()
+        if (!quiet) await clearSession()
         return 'ended'
       }
       if (error.kind === 'network' || error.kind === 'server' || error.kind === 'throttled') {
@@ -137,8 +141,10 @@ export const useAuthStore = defineStore('auth', () => {
   // Starts the app after a reload. With a local session the app opens at once from it (as it
   // does offline) and the refresh and the user fetch run in the background, so a sleeping
   // server does not hold the screen (Step 30c); a session that the server ended later is a
-  // forced logout, and tankSync sends the user to the login page. Without a local session
-  // (first login, a user who must change the password) the server is asked first.
+  // forced logout, and tankSync sends the user to the login page. Without a local session the
+  // login page opens at once too (the server may be asleep and need up to 90 seconds) and the
+  // server is asked in the background: a valid cookie, for example of a user who still has to
+  // change the password, signs the user in by itself (Step 37).
   async function bootstrap(): Promise<void> {
     const local = await getLocalSession()
     if (local) {
@@ -146,8 +152,8 @@ export const useAuthStore = defineStore('auth', () => {
       void restoreFromServer()
       return
     }
-    const result = await restoreFromServer()
-    if (result === 'unreachable') status.value = 'anonymous'
+    status.value = 'anonymous'
+    void restoreFromServer(true)
   }
 
   // Logout needs the server, like login. If the call fails (offline, server down, throttled) the

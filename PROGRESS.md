@@ -21,7 +21,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 
 | Step | What | Status |
 |---|---|---|
-| 27 | Verification pass (`VERIFICATION.md`, groups A to J; the five-day offline test, group H, runs in parallel) | in progress |
+| 27 | Verification pass (`VERIFICATION.md`, groups A to J; the five-day offline test is skipped and replaced by an overnight test, H5, and a storage check, H6) | in progress |
 
 ## After the pilot
 
@@ -89,6 +89,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 - If the first refresh and its immediate retry both lose the answer, the next try is a second use of the old token and ends the session (rare; the backend grace window allows one reuse).
 - An organization admin cannot add a role to an existing organization (templates are copied only when the organization is created). Decide before the pilot whether `admin`, `manager` and `staff` are enough.
 - No forgot-password screen yet (the backend has the endpoints; decide where the email link lands).
+- Pilot instructions for staff (not written): open the app online at least once a week; unsent readings are lost if the session ends or the browser data is cleared; do not clear the site data.
 - Wrap each route view in `ErrorBoundary`.
 - Toast when saving a reading to Dexie fails (`error.saveFailed`).
 - Dedupe `formatWhen` (`WaterEntryView`) and `formatReadingTime` (`datetime.ts`), and the water fields list that exists in both views.
