@@ -97,7 +97,8 @@ const authorText = computed(() => selected.value?.author ?? '')
       role="img"
       :aria-label="label"
     >
-      <g :transform="`translate(${MARGIN.left}, ${MARGIN.top})`">
+      <!-- Keyed on the path so the draw-in animation replays when the data changes. -->
+      <g :key="path" :transform="`translate(${MARGIN.left}, ${MARGIN.top})`">
         <g v-for="tick in yTicks" :key="`y${tick}`">
           <line
             x1="0"
@@ -132,12 +133,13 @@ const authorText = computed(() => selected.value?.author ?? '')
         <path
           :d="path"
           fill="none"
-          class="stroke-primary"
+          pathLength="1"
+          class="chart-line stroke-primary"
           stroke-width="2"
           stroke-linejoin="round"
           stroke-linecap="round"
         />
-        <g v-for="point in points" :key="point.readingId">
+        <g v-for="point in points" :key="point.readingId" class="chart-dots">
           <circle
             :cx="x(point.time)"
             :cy="y(point.value)"
@@ -158,3 +160,34 @@ const authorText = computed(() => selected.value?.author ?? '')
     </svg>
   </div>
 </template>
+
+<style scoped>
+/* The line draws itself left to right; the points fade in once it lands. */
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-draw 0.9s ease-out 0.15s forwards;
+}
+.chart-dots {
+  animation: chart-fade 0.4s ease-out 0.7s both;
+}
+@keyframes chart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes chart-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .chart-dots {
+    animation: none;
+  }
+}
+</style>

@@ -16,6 +16,7 @@ import StateMessage from '@/shared/components/layout/StateMessage.vue'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
 import Button from '@/shared/components/ui/Button.vue'
+import { useCountUp } from '@/shared/composables/useCountUp'
 import { requireUserId } from '@/shared/composables/useCurrentUserId'
 import { useToast } from '@/shared/composables/useToast'
 import { authorName } from '@/shared/lib/chart/orgChartData'
@@ -118,13 +119,21 @@ const latestTime = computed(() => {
   return times.length > 0 ? formatReadingTime(new Date(Math.max(...times)).toISOString(), locale.value) : ''
 })
 
-function latestValue(name: MetricName): string {
+function latestNumber(name: MetricName): number | null {
   if (orgMode.value) {
     const reading = orgLatestReading.value
-    return reading ? String(reading[name]) : '—'
+    const value = reading?.[name]
+    return typeof value === 'number' ? value : null
   }
-  const point = data.value?.latest[name]
-  return point ? String(point.value) : '—'
+  return data.value?.latest[name]?.value ?? null
+}
+
+// The four metric values count to their newest reading instead of jumping to it.
+const countUps = METRIC_INFO.map(info => useCountUp(computed(() => latestNumber(info.name))))
+
+function displayValue(index: number): string {
+  const value = countUps[index].value
+  return value === null ? '—' : value.toFixed(METRIC_INFO[index].digits)
 }
 
 // Builds the chart data from the organization's readings, filtered by person.
@@ -294,15 +303,19 @@ onBeforeUnmount(() => subscription?.unsubscribe())
     <p v-else-if="data && !hasData" class="text-center text-caption text-muted-foreground">
       {{ t('dashboard.noReadings') }}
     </p>
-    <CardList v-else-if="data" :empty="false">
-      <li>
+    <CardList
+      v-else-if="data"
+      :empty="false"
+      :class="refreshing ? 'opacity-60 transition-opacity duration-300' : 'transition-opacity duration-300'"
+    >
+      <li class="dashboard-card">
         <Card>
           <FieldGrid :cols="2">
             <Metric
-              v-for="info in METRIC_INFO"
+              v-for="(info, index) in METRIC_INFO"
               :key="info.name"
               :label="t(info.labelKey)"
-              :value="latestValue(info.name)"
+              :value="displayValue(index)"
               :unit="info.unit"
             />
           </FieldGrid>
@@ -311,7 +324,7 @@ onBeforeUnmount(() => subscription?.unsubscribe())
           </p>
         </Card>
       </li>
-      <li v-for="info in METRIC_INFO" :key="`chart-${info.name}`">
+      <li v-for="info in METRIC_INFO" :key="`chart-${info.name}`" class="dashboard-card">
         <Card>
           <LineChart
             :points="data.series.find(item => item.metric === info.name)?.points ?? []"
@@ -326,3 +339,37 @@ onBeforeUnmount(() => subscription?.unsubscribe())
     </CardList>
   </PageBody>
 </template>
+
+<style scoped>
+/* Cards rise in one after another when the page (or the tank/period) loads. */
+.dashboard-card {
+  animation: dashboard-card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.dashboard-card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.dashboard-card:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.dashboard-card:nth-child(4) {
+  animation-delay: 0.18s;
+}
+.dashboard-card:nth-child(5) {
+  animation-delay: 0.24s;
+}
+@keyframes dashboard-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-card {
+    animation: none;
+  }
+}
+</style>
