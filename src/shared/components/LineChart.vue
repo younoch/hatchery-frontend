@@ -18,8 +18,9 @@ const props = withDefaults(
     unit?: string
     digits?: number
     color?: ChartColor // line, points and label dot; defaults to primary
+    animateKey?: string // the animation replays when this changes (tank, period), not on a refresh
   }>(),
-  { unit: '', digits: 1, color: 'primary' }
+  { unit: '', digits: 1, color: 'primary', animateKey: '' }
 )
 
 // Literal class strings so Tailwind's scanner sees every variant.
@@ -110,8 +111,9 @@ const authorText = computed(() => selected.value?.author ?? '')
       role="img"
       :aria-label="label"
     >
-      <!-- Keyed on the path so the draw-in animation replays when the data changes. -->
-      <g :key="path" :transform="`translate(${MARGIN.left}, ${MARGIN.top})`">
+      <!-- Keyed on the dataset (tank and period), so the draw-in plays when that changes and not
+           when a refresh brings new readings. -->
+      <g :key="animateKey" :transform="`translate(${MARGIN.left}, ${MARGIN.top})`">
         <g v-for="tick in yTicks" :key="`y${tick}`">
           <line
             x1="0"
@@ -203,6 +205,11 @@ const authorText = computed(() => selected.value?.author ?? '')
   .chart-line,
   .chart-dots {
     animation: none;
+  }
+  /* Without the animation the line must be fully drawn, not hidden at its start. */
+  .chart-line {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
   }
 }
 </style>

@@ -339,6 +339,7 @@ onBeforeUnmount(() => subscription?.unsubscribe())
             :unit="info.unit"
             :digits="info.digits"
             :color="info.color"
+            :animate-key="`${tankId}:${days}:${info.name}`"
           />
         </Card>
       </li>
