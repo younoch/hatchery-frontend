@@ -15,8 +15,9 @@ import { countUnsyncedReadings } from '@/shared/storage/readings'
 const { t } = useI18n()
 const { report } = useErrorStore()
 const route = useRoute()
-// After fixing a failed reading the user comes back to the history tab.
-const tab = ref(route.query.tab === 'history' ? 'history' : 'new')
+// The history tab is the default; `?tab=new` opens the entry form (after fixing a failed
+// reading the user comes back with `?tab=history`, which is also the default).
+const tab = ref(route.query.tab === 'new' ? 'new' : 'history')
 const unsyncedCount = ref(0)
 const items = computed(() => [
   { label: t('water.tabNew'), value: 'new' },

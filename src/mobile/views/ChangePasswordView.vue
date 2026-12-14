@@ -20,6 +20,7 @@ import { useLogout } from '@/shared/composables/useLogout'
 import { useToast } from '@/shared/composables/useToast'
 import { changePasswordFormSchema } from '@/shared/schemas/changePassword.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
+import { landingPath } from '@/shared/lib/landing'
 
 const { t } = useI18n()
 const router = useRouter()
@@ -47,7 +48,7 @@ const onSubmit = handleSubmit(async values => {
       newPassword: values.newPassword,
     })
     toast.success('auth.changePassword.success')
-    await router.replace('/m/water')
+    await router.replace(landingPath(auth.user?.isSuperAdmin))
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
     if (!(error instanceof ApiError)) throw error

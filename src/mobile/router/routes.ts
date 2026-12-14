@@ -15,7 +15,7 @@ export const mobileRoutes: RouteRecordRaw[] = [
   {
     path: '/m',
     component: MobileShell,
-    redirect: '/m/water',
+    redirect: '/m/dashboard',
     children: [
       {
         path: 'water',

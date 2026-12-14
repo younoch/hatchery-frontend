@@ -17,6 +17,7 @@ import ServerWakingBanner from '@/shared/components/ServerWakingBanner.vue'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
 import { safeRedirect } from '@/shared/lib/safeRedirect'
+import { landingPath } from '@/shared/lib/landing'
 import { loginFormSchema } from '@/shared/schemas/login.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
 import ToastHost from '@/shared/components/ToastHost.vue'
@@ -46,7 +47,7 @@ watch(
   () => auth.status,
   status => {
     if (status === 'authenticated' && !submitting.value) {
-      void router.replace(safeRedirect(route.query.redirect))
+      void router.replace(safeRedirect(route.query.redirect, landingPath(auth.user?.isSuperAdmin)))
     }
   }
 )
@@ -56,7 +57,7 @@ const onSubmit = handleSubmit(async values => {
   submitting.value = true
   try {
     await auth.login(values)
-    await router.replace(safeRedirect(route.query.redirect))
+    await router.replace(safeRedirect(route.query.redirect, landingPath(auth.user?.isSuperAdmin)))
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
     if (!(error instanceof ApiError)) throw error

@@ -4,6 +4,7 @@ import { desktopRoutes } from '@/desktop/router/routes'
 import { mobileRoutes } from '@/mobile/router/routes'
 import { getInitialDeviceClass } from '@/shared/composables/useDeviceClass'
 import { useAuthStore } from '@/shared/stores/authStore'
+import { landingPath } from '@/shared/lib/landing'
 
 const devRoutes = import.meta.env.DEV
   ? [
@@ -65,7 +66,7 @@ router.beforeEach(async to => {
     const mustChange = auth.user?.mustChangePassword === true
     const onChangeScreen = to.path === '/m/change-password'
     if (mustChange && !onChangeScreen) return '/m/change-password'
-    if (!mustChange && onChangeScreen) return '/m/water'
+    if (!mustChange && onChangeScreen) return landingPath(auth.user?.isSuperAdmin)
   }
 
   const isPublic = to.meta.public === true
@@ -73,7 +74,7 @@ router.beforeEach(async to => {
     return { path: '/m/login', query: { redirect: to.fullPath } }
   }
   if (auth.status === 'authenticated' && isPublic) {
-    return '/m/water'
+    return landingPath(auth.user?.isSuperAdmin)
   }
   // Step 33: the super admin pages are for the super admin only. Anyone else goes to the water
   // page, as if there were no such page. The backend's 403 is the real protection.

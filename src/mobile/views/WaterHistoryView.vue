@@ -3,6 +3,7 @@ import { liveQuery } from 'dexie'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { Trash2, Pencil, RotateCcw } from '@lucide/vue'
 
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
@@ -11,7 +12,7 @@ import Card from '@/shared/components/Card.vue'
 import ConfirmSheet from '@/shared/components/ConfirmSheet.vue'
 import Metric from '@/shared/components/Metric.vue'
 import StatusBadge from '@/shared/components/StatusBadge.vue'
-import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import CardList from '@/shared/components/layout/CardList.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import PageBody from '@/shared/components/layout/PageBody.vue'
@@ -190,7 +191,21 @@ onBeforeUnmount(() => {
                 {{ formatReadingTime(reading.recordedAt, locale) }}
                 <span class="text-muted-foreground">{{ tankName(reading.tankId) }}</span>
               </div>
-              <StatusBadge :status="reading.status" />
+              <div class="flex shrink-0 items-center gap-s-1">
+                <StatusBadge :status="reading.status" />
+                <IconButton v-if="reading.status === 'failed' && isFixable(reading.errorCode)" variant="secondary"
+                  :label="t('water.fixAndResend')" @click="fix(reading.id)">
+                  <RotateCcw :size="20" aria-hidden="true" />
+                </IconButton>
+                <IconButton v-if="canCorrect(reading)" variant="secondary" :label="t('water.correct')"
+                  @click="correct(reading.id)">
+                  <Pencil :size="20" aria-hidden="true" />
+                </IconButton>
+                <IconButton v-if="reading.status === 'failed' || canCorrect(reading)" variant="red-outline"
+                  :label="t('water.delete')" @click="askDelete(reading.id)">
+                  <Trash2 :size="20" aria-hidden="true" />
+                </IconButton>
+              </div>
             </div>
             <FieldGrid :cols="2">
               <Metric v-for="metric in METRICS" :key="metric.name" :label="t(metric.labelKey)"
@@ -205,17 +220,6 @@ onBeforeUnmount(() => {
             <p v-if="reading.status === 'failed'" class="text-caption font-medium text-sync-failed">
               {{ t(rejectionMessageKey(reading.errorCode)) }}
             </p>
-            <Button v-if="reading.status === 'failed' && isFixable(reading.errorCode)" type="button" variant="secondary"
-              size="sm" @click="fix(reading.id)">
-              {{ t('water.fixAndResend') }}
-            </Button>
-            <Button v-if="canCorrect(reading)" type="button" variant="secondary" size="sm" @click="correct(reading.id)">
-              {{ t('water.correct') }}
-            </Button>
-            <Button v-if="reading.status === 'failed' || canCorrect(reading)" type="button" variant="red-outline"
-              size="sm" @click="askDelete(reading.id)">
-              {{ t('water.delete') }}
-            </Button>
           </FieldGrid>
         </Card>
       </li>
