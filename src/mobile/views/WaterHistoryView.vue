@@ -95,7 +95,7 @@ function correctionHint(reading: Reading): string | undefined {
 // lost there.
 const deleteId = ref<string | null>(null)
 const deleteOpen = ref(false)
-const deleteReading = computed(() => readings.value.find(row => row.id === deleteId.value))
+const readingToDelete = computed(() => readings.value.find(row => row.id === deleteId.value))
 
 function askDelete(id: string) {
   deleteId.value = id
@@ -230,15 +230,15 @@ onBeforeUnmount(() => {
     <ConfirmSheet v-model:open="deleteOpen" :title="t('water.deleteTitle')" :message="t('water.deleteMessage')"
       :confirm-label="t('water.deleteConfirm')" :cancel-label="t('water.deleteCancel')" :busy="deleting" compact centered
       @confirm="confirmDelete">
-      <div v-if="deleteReading"
+      <div v-if="readingToDelete"
         class="flex flex-col gap-s-2 rounded-control border border-border bg-background px-s-3 py-s-2">
         <div class="text-label font-medium text-foreground">
-          {{ formatReadingTime(deleteReading.recordedAt, locale) }}
-          <span class="text-muted-foreground">{{ tankName(deleteReading.tankId) }}</span>
+          {{ formatReadingTime(readingToDelete.recordedAt, locale) }}
+          <span class="text-muted-foreground">{{ tankName(readingToDelete.tankId) }}</span>
         </div>
         <FieldGrid :cols="4" class="gap-s-2">
           <Metric v-for="metric in METRICS" :key="metric.name" :label="t(metric.labelKey)"
-            :value="deleteReading[metric.name]" :unit="metric.unit" class="min-w-0" />
+            :value="readingToDelete[metric.name]" :unit="metric.unit" class="min-w-0" />
         </FieldGrid>
       </div>
     </ConfirmSheet>
