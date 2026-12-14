@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import { Check, Copy } from '@lucide/vue'
 import { useI18n } from 'vue-i18n'
 
-import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import Card from '@/shared/components/Card.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import { useToast } from '@/shared/composables/useToast'
@@ -36,11 +37,19 @@ async function copy(): Promise<void> {
         </p>
       </template>
       <p class="text-caption text-muted-foreground">{{ t('manage.temporaryPassword') }}</p>
-      <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
-        {{ password }}
-      </p>
-      <Button @click="copy">{{ t('manage.copyPassword') }}</Button>
-      <Button variant="secondary" @click="emit('done')">{{ t('manage.done') }}</Button>
+      <div class="flex items-center gap-s-2">
+        <p class="min-w-0 flex-1 text-body font-semibold text-foreground [overflow-wrap:anywhere]">
+          {{ password }}
+        </p>
+        <IconButton variant="primary" :label="t('manage.copyPassword')" @click="copy">
+          <Copy :size="20" aria-hidden="true" />
+        </IconButton>
+      </div>
+      <div class="flex justify-end">
+        <IconButton variant="secondary" :label="t('manage.done')" @click="emit('done')">
+          <Check :size="20" aria-hidden="true" />
+        </IconButton>
+      </div>
     </FieldGrid>
   </Card>
 </template>

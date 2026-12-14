@@ -12,6 +12,7 @@ const iconButtonVariants = cva(
   {
     variants: {
       variant: {
+        primary: 'bg-primary text-primary-foreground active:brightness-92 disabled:bg-muted',
         secondary: 'border border-border bg-card text-accent disabled:border-muted',
         'red-outline':
           'border border-danger bg-transparent text-danger disabled:border-muted',

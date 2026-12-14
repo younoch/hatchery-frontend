@@ -1,4 +1,5 @@
 import { db, type StoredRole } from '@/shared/storage/db'
+import { toPlain } from '@/shared/storage/plain'
 import type { OrganizationRole } from '@/shared/schemas/organizationRole.schema'
 
 // The roles list keeps its own stored marker. The tank refresh already stores
@@ -47,5 +48,5 @@ export async function setRolesCheckedAt(checkedAt: string): Promise<void> {
 // A role the admin just saved replaces its copy at once; its place in the list stays.
 export async function putRole(role: OrganizationRole): Promise<void> {
   const { id, ...changes } = role
-  await db.organizationRoles.update(id, changes)
+  await db.organizationRoles.update(id, toPlain(changes))
 }

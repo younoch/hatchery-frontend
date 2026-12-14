@@ -1,4 +1,5 @@
 import { db, type StoredUser } from '@/shared/storage/db'
+import { toPlain } from '@/shared/storage/plain'
 import type { ManagedUser } from '@/shared/schemas/user.schema'
 
 // The users list keeps its own stored marker, written in the same transaction as the list
@@ -46,7 +47,7 @@ export async function setUsersCheckedAt(checkedAt: string): Promise<void> {
 // A user the admin just edited replaces its copy at once; its place in the list stays.
 export async function putUser(user: ManagedUser): Promise<void> {
   const { id, ...changes } = user
-  await db.users.update(id, changes)
+  await db.users.update(id, toPlain(changes))
 }
 
 // A user the admin just created goes to the end of the copy; the next check puts it in the
@@ -54,6 +55,6 @@ export async function putUser(user: ManagedUser): Promise<void> {
 export async function addUser(user: ManagedUser): Promise<void> {
   await db.transaction('rw', db.users, async () => {
     const last = await db.users.orderBy('position').last()
-    await db.users.put({ ...user, position: (last?.position ?? -1) + 1 })
+    await db.users.put(toPlain({ ...user, position: (last?.position ?? -1) + 1 }))
   })
 }

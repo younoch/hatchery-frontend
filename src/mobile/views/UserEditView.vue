@@ -3,12 +3,14 @@ import { computed, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import { KeyRound } from '@lucide/vue'
 import { toTypedSchema } from '@vee-validate/zod'
 import { useForm } from 'vee-validate'
 
 import ConfirmSheet from '@/shared/components/ConfirmSheet.vue'
 import TemporaryPasswordCard from '@/shared/components/TemporaryPasswordCard.vue'
 import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import Field from '@/shared/components/ui/Field.vue'
 import Input from '@/shared/components/ui/Input.vue'
 import Select from '@/shared/components/ui/Select.vue'
@@ -285,15 +287,12 @@ onMounted(async () => {
             />
           </template>
         </Field>
-        <Button
-          v-if="canReset"
-          type="button"
-          variant="red-outline"
-          size="sm"
-          @click="resetOpen = true"
-        >
-          {{ t('manage.resetButton') }}
-        </Button>
+        <div v-if="canReset" class="flex justify-end">
+          <IconButton variant="red-outline" size="sm" :label="t('manage.resetButton')"
+            @click="resetOpen = true">
+            <KeyRound :size="18" aria-hidden="true" />
+          </IconButton>
+        </div>
       </FieldGrid>
     </PageBody>
     <StickyActionBar>
