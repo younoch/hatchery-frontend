@@ -66,7 +66,7 @@ const sheetStyle = computed(() => ({
           cn(
             props.centered
               ? 'fixed left-1/2 top-1/2 z-50 h-auto max-h-[85%] w-[calc(100%-3rem)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-sheet border border-border bg-card px-s-4 pb-s-4 pt-s-3'
-              : 'fixed left-[0] right-[0] bottom-[var(--sheet-offset-bottom)] z-50 mx-auto h-[68%] w-full max-w-[420px] rounded-t-sheet border border-border bg-card px-s-4 pb-s-4 pt-s-3',
+              : 'fixed left-[0] right-[0] bottom-[var(--sheet-offset-bottom)] z-50 mx-auto h-[68%] w-full max-w-[420px] rounded-sheet border border-border bg-card px-s-4 pb-s-4 pt-s-3',
             props.contentClass
           )
         "

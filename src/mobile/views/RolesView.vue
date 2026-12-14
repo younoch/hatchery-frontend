@@ -4,7 +4,10 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
+import { Pencil } from '@lucide/vue'
+
 import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import Card from '@/shared/components/Card.vue'
 import LastUpdatedBar from '@/shared/components/LastUpdatedBar.vue'
 import CardList from '@/shared/components/layout/CardList.vue'
@@ -73,7 +76,7 @@ onMounted(() => {
   </StateMessage>
   <PageBody v-else>
     <FieldGrid :cols="1">
-      <LastUpdatedBar :checked-at="checkedAt" :loading="loading" @refresh="load(true)" />
+      <LastUpdatedBar icon-refresh :checked-at="checkedAt" :loading="loading" @refresh="load(true)" />
       <p
         v-if="items.length === 0 && (!ready || loading)"
         class="text-center text-caption text-muted-foreground"
@@ -83,19 +86,24 @@ onMounted(() => {
       <CardList v-else :empty="items.length === 0" empty-key="manage.noRoles">
         <li v-for="role in items" :key="role.id">
           <Card>
-            <FieldGrid :cols="1">
-              <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
-                {{ role.name }}
-              </p>
-              <p class="text-caption text-muted-foreground">
-                {{ t('manage.permissionCount', { count: shownPermissionCount(role.permissions) }) }}
-              </p>
+            <FieldGrid :cols="1" class="gap-s-2">
+              <div class="flex items-start justify-between gap-s-2">
+                <div class="min-w-[0]">
+                  <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
+                    {{ role.name }}
+                  </p>
+                  <p class="text-caption text-muted-foreground">
+                    {{ t('manage.permissionCount', { count: shownPermissionCount(role.permissions) }) }}
+                  </p>
+                </div>
+                <IconButton v-if="role.editable" variant="secondary" size="sm" :label="t('manage.edit')"
+                  @click="edit(role.id)">
+                  <Pencil :size="18" aria-hidden="true" />
+                </IconButton>
+              </div>
               <p v-if="!role.editable" class="text-caption text-muted-foreground">
                 {{ t('manage.readOnlyRole') }}
               </p>
-              <Button v-else variant="secondary" size="sm" @click="edit(role.id)">
-                {{ t('manage.edit') }}
-              </Button>
             </FieldGrid>
           </Card>
         </li>

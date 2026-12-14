@@ -33,11 +33,6 @@ export const mobileRoutes: RouteRecordRaw[] = [
         meta: { titleKey: 'nav.dashboard' },
       },
       {
-        path: 'manage',
-        component: () => import('@/mobile/views/ManageView.vue'),
-        meta: { titleKey: 'manage.title' },
-      },
-      {
         path: 'manage/users',
         component: () => import('@/mobile/views/UsersView.vue'),
         meta: { titleKey: 'manage.usersTitle' },

@@ -3,7 +3,9 @@ import { computed, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
-import Button from '@/shared/components/ui/Button.vue'
+import { Pencil, Plus } from '@lucide/vue'
+
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import Card from '@/shared/components/Card.vue'
 import CardList from '@/shared/components/layout/CardList.vue'
 import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
@@ -38,24 +40,30 @@ onMounted(() => {
 <template>
   <StateMessage v-if="!canSee">{{ t('manage.noAccess') }}</StateMessage>
   <PageBody v-else>
-    <FieldGrid v-if="canCreate" :cols="1">
-      <Button variant="secondary" @click="router.push('/m/manage/tanks/new')">
-        {{ t('manage.newTank') }}
-      </Button>
-    </FieldGrid>
+    <div v-if="canCreate" class="flex justify-end">
+      <IconButton variant="secondary" size="sm" :label="t('manage.newTank')"
+        @click="router.push('/m/manage/tanks/new')">
+        <Plus :size="18" aria-hidden="true" />
+      </IconButton>
+    </div>
     <CardList :empty="tankStore.tanks.length === 0" empty-key="manage.noTanks">
       <li v-for="tank in tankStore.tanks" :key="tank.id">
         <Card>
-          <FieldGrid :cols="1">
-            <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
-              {{ tank.name }}
-            </p>
-            <p v-if="!tank.isActive" class="text-caption font-medium text-sync-failed">
-              {{ t('manage.inactive') }}
-            </p>
-            <Button v-if="canEdit" variant="secondary" size="sm" @click="edit(tank.id)">
-              {{ t('manage.edit') }}
-            </Button>
+          <FieldGrid :cols="1" class="gap-s-2">
+            <div class="flex items-start justify-between gap-s-2">
+              <div class="min-w-[0]">
+                <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
+                  {{ tank.name }}
+                </p>
+                <p v-if="!tank.isActive" class="text-caption font-medium text-sync-failed">
+                  {{ t('manage.inactive') }}
+                </p>
+              </div>
+              <IconButton v-if="canEdit" variant="secondary" size="sm" :label="t('manage.edit')"
+                @click="edit(tank.id)">
+                <Pencil :size="18" aria-hidden="true" />
+              </IconButton>
+            </div>
           </FieldGrid>
         </Card>
       </li>

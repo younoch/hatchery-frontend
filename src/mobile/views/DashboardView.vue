@@ -292,6 +292,7 @@ onBeforeUnmount(() => subscription?.unsubscribe())
     </FieldGrid>
     <LastUpdatedBar
       v-if="orgMode"
+      icon-refresh
       :checked-at="orgCheckedAt"
       :loading="loading || refreshing"
       @refresh="loadOrganization(true)"

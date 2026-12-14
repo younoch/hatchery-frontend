@@ -55,7 +55,7 @@ onBeforeUnmount(() => unsubscribe?.())
 
     <!-- v-show, not v-if: the form stays mounted so typed values and confirmations survive a tab switch -->
     <div v-show="tab === 'new'" class="flex flex-1 flex-col">
-      <WaterEntryView />
+      <WaterEntryView @saved="tab = 'history'" />
     </div>
     <div v-show="tab === 'history'" class="flex-1">
       <WaterHistoryView />

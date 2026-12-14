@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
+import { Check, ChevronRight, Download, Eraser, Fish, LogOut, Monitor, ShieldCheck, Users } from '@lucide/vue'
 
-import Button from '@/shared/components/ui/Button.vue'
 import Sheet from '@/shared/components/ui/Sheet.vue'
-import FieldGrid from '@/shared/components/layout/FieldGrid.vue'
 import { useClearCache } from '@/shared/composables/useClearCache'
 import { useDeviceClass } from '@/shared/composables/useDeviceClass'
 import { useLogout } from '@/shared/composables/useLogout'
@@ -23,14 +22,21 @@ const router = useRouter()
 const entries = useManagementEntries()
 const open = ref(false)
 
+// Icon per management entry id (see useManagementEntries).
+const ENTRY_ICONS: Record<string, Component> = {
+  users: Users,
+  tanks: Fish,
+  roles: ShieldCheck,
+}
+
+function go(path: string) {
+  open.value = false
+  void router.push(path)
+}
+
 function switchDevice() {
   open.value = false
   toggleDeviceClass()
-}
-
-function openManagement() {
-  open.value = false
-  void router.push('/m/manage')
 }
 
 async function clearCache() {
@@ -49,34 +55,67 @@ async function logout() {
     <template #trigger>
       <slot name="trigger" />
     </template>
-    <FieldGrid :cols="1">
-      <p v-if="offlineReady" class="flex items-center gap-s-1 text-caption font-medium text-sync-synced">
-        <svg class="h-[0.8125rem] w-[0.8125rem] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12l5 5 9-10" />
-        </svg>
-        <span>{{ t('pwa.offlineReady') }}</span>
-      </p>
-      <Button v-if="canInstall" variant="secondary" class="justify-start" @click="install">
-        {{ t('pwa.install') }}
-      </Button>
-      <Button
-        v-if="entries.length > 0"
-        variant="secondary"
-        class="justify-start"
-        @click="openManagement"
-      >
-        {{ t('manage.title') }}
-      </Button>
-      <Button variant="secondary" class="justify-start" @click="switchDevice">
-        {{ t('device.switchToDesktop') }}
-      </Button>
-      <Button variant="secondary" class="justify-start" @click="clearCache">
-        {{ t('cache.action') }}
-      </Button>
-      <Button variant="red-outline" class="justify-start" @click="logout">
-        {{ t('auth.logout') }}
-      </Button>
-    </FieldGrid>
+
+    <p v-if="offlineReady"
+      class="flex items-center gap-s-2 rounded-control bg-success-soft px-s-3 py-s-2 text-caption font-medium text-sync-synced">
+      <Check :size="16" aria-hidden="true" class="shrink-0" />
+      <span>{{ t('pwa.offlineReady') }}</span>
+    </p>
+
+    <div class="flex flex-col divide-y divide-border overflow-hidden rounded-card border border-border">
+      <button v-if="canInstall" type="button"
+        class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        @click="install">
+        <span
+          class="grid h-small aspect-square shrink-0 place-items-center rounded-control bg-primary-50 text-accent">
+          <Download :size="18" aria-hidden="true" />
+        </span>
+        <span class="flex-1 text-body font-medium text-foreground">{{ t('pwa.install') }}</span>
+        <ChevronRight :size="18" aria-hidden="true" class="shrink-0 text-muted-foreground" />
+      </button>
+
+      <button v-for="entry in entries" :key="entry.id" type="button"
+        class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        @click="go(entry.path)">
+        <span
+          class="grid h-small aspect-square shrink-0 place-items-center rounded-control bg-primary-50 text-accent">
+          <component :is="ENTRY_ICONS[entry.id]" :size="18" aria-hidden="true" />
+        </span>
+        <span class="flex-1 text-body font-medium text-foreground">{{ t(entry.labelKey) }}</span>
+        <ChevronRight :size="18" aria-hidden="true" class="shrink-0 text-muted-foreground" />
+      </button>
+
+      <button type="button"
+        class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        @click="switchDevice">
+        <span
+          class="grid h-small aspect-square shrink-0 place-items-center rounded-control bg-primary-50 text-accent">
+          <Monitor :size="18" aria-hidden="true" />
+        </span>
+        <span class="flex-1 text-body font-medium text-foreground">{{ t('device.switchToDesktop') }}</span>
+        <ChevronRight :size="18" aria-hidden="true" class="shrink-0 text-muted-foreground" />
+      </button>
+
+      <button type="button"
+        class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        @click="clearCache">
+        <span
+          class="grid h-small aspect-square shrink-0 place-items-center rounded-control bg-primary-50 text-accent">
+          <Eraser :size="18" aria-hidden="true" />
+        </span>
+        <span class="flex-1 text-body font-medium text-foreground">{{ t('cache.action') }}</span>
+        <ChevronRight :size="18" aria-hidden="true" class="shrink-0 text-muted-foreground" />
+      </button>
+
+      <button type="button"
+        class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
+        @click="logout">
+        <span
+          class="grid h-small aspect-square shrink-0 place-items-center rounded-control bg-danger-soft text-sync-failed">
+          <LogOut :size="18" aria-hidden="true" />
+        </span>
+        <span class="flex-1 text-body font-medium text-danger">{{ t('auth.logout') }}</span>
+      </button>
+    </div>
   </Sheet>
 </template>

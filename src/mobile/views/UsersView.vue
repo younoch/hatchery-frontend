@@ -4,7 +4,10 @@ import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 
+import { Pencil, UserPlus } from '@lucide/vue'
+
 import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import Card from '@/shared/components/Card.vue'
 import LastUpdatedBar from '@/shared/components/LastUpdatedBar.vue'
 import CardList from '@/shared/components/layout/CardList.vue'
@@ -75,12 +78,14 @@ onMounted(() => void load())
     </template>
   </StateMessage>
   <PageBody v-else>
-    <FieldGrid :cols="1">
-      <Button v-if="canCreate" variant="secondary" @click="router.push('/m/manage/users/new')">
-        {{ t('manage.newUser') }}
-      </Button>
-      <LastUpdatedBar :checked-at="checkedAt" :loading="loading" @refresh="load(true)" />
-    </FieldGrid>
+    <div class="flex items-center gap-s-2">
+      <LastUpdatedBar class="min-w-0 flex-1" icon-refresh :checked-at="checkedAt" :loading="loading"
+        @refresh="load(true)" />
+      <IconButton v-if="canCreate" variant="secondary" size="sm" :label="t('manage.newUser')"
+        @click="router.push('/m/manage/users/new')">
+        <UserPlus :size="20" aria-hidden="true" />
+      </IconButton>
+    </div>
     <p
       v-if="items.length === 0 && (!ready || loading)"
       class="text-center text-caption text-muted-foreground"
@@ -90,13 +95,21 @@ onMounted(() => void load())
     <CardList v-else :empty="items.length === 0" empty-key="manage.noUsers">
       <li v-for="user in items" :key="user.id">
         <Card>
-          <FieldGrid :cols="1">
-            <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
-              {{ user.name || user.username }}
-            </p>
-            <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
-              {{ subtitle(user) }}
-            </p>
+          <FieldGrid :cols="1" class="gap-s-2">
+            <div class="flex items-start justify-between gap-s-2">
+              <div class="min-w-[0]">
+                <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
+                  {{ user.name || user.username }}
+                </p>
+                <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
+                  {{ subtitle(user) }}
+                </p>
+              </div>
+              <IconButton v-if="canEdit && user.id !== auth.user?.id && !isOrgAdmin(user)" variant="secondary"
+                size="sm" :label="t('manage.edit')" @click="edit(user.id)">
+                <Pencil :size="18" aria-hidden="true" />
+              </IconButton>
+            </div>
             <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
               {{ user.email }}
             </p>
@@ -106,14 +119,6 @@ onMounted(() => void load())
             <p v-if="user.mustChangePassword" class="text-caption font-medium text-sync-pending">
               {{ t('manage.mustChange') }}
             </p>
-            <Button
-              v-if="canEdit && user.id !== auth.user?.id && !isOrgAdmin(user)"
-              variant="secondary"
-              size="sm"
-              @click="edit(user.id)"
-            >
-              {{ t('manage.edit') }}
-            </Button>
           </FieldGrid>
         </Card>
       </li>

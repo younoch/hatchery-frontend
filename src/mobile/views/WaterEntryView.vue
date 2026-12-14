@@ -51,6 +51,8 @@ import { useTankStore } from '@/shared/stores/tankStore'
 
 // With `editId` the form fixes a failed reading (edit mode) instead of creating one.
 const props = defineProps<{ editId?: string }>()
+// A new reading was saved: the water page switches to the history tab.
+const emit = defineEmits<{ saved: [] }>()
 
 const { t } = useI18n()
 const router = useRouter()
@@ -405,6 +407,7 @@ const onSubmit = handleSubmit(async values => {
     void applyLast()
     say('water.saved')
     void requestSync()
+    emit('saved')
   } finally {
     isSaving.value = false
   }

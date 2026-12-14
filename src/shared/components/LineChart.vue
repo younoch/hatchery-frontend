@@ -166,16 +166,19 @@ function selectNearest(event: PointerEvent): void {
 
 <template>
   <div>
-    <div class="flex items-baseline justify-between gap-s-2">
-      <p class="flex items-center gap-s-1 text-caption font-medium text-muted-foreground">
-        <span class="size-2 shrink-0 rounded-full" :class="colors.dot" aria-hidden="true" />
-        {{ label }}
-      </p>
-      <p class="text-body font-semibold text-foreground">{{ valueText }}</p>
+    <div class="flex items-center justify-between gap-s-2">
+      <div class="min-w-0">
+        <p class="flex items-center gap-s-1 text-caption font-medium text-muted-foreground">
+          <span class="size-2 shrink-0 rounded-full" :class="colors.dot" aria-hidden="true" />
+          {{ label }}
+        </p>
+        <p class="text-body font-semibold text-foreground">{{ valueText }}</p>
+      </div>
+      <div class="shrink-0 text-right text-caption [overflow-wrap:anywhere]">
+        <p class="text-muted-foreground">{{ timeText }}</p>
+        <p v-if="authorText" class="font-medium text-foreground">{{ authorText }}</p>
+      </div>
     </div>
-    <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
-      {{ timeText }} {{ authorText }}
-    </p>
     <svg
       class="chart-svg h-auto w-full"
       :class="colors.text"

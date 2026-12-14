@@ -2,7 +2,10 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import { RefreshCw } from '@lucide/vue'
+
 import Button from '@/shared/components/ui/Button.vue'
+import IconButton from '@/shared/components/ui/IconButton.vue'
 import { useOnlineStatus } from '@/shared/composables/useOnlineStatus'
 import { formatReadingTime } from '@/shared/lib/datetime'
 
@@ -11,6 +14,8 @@ import { formatReadingTime } from '@/shared/lib/datetime'
 const props = defineProps<{
   checkedAt: string | null
   loading?: boolean
+  // Icon button instead of the text button, for tight action rows.
+  iconRefresh?: boolean
 }>()
 
 const emit = defineEmits<{ refresh: [] }>()
@@ -29,7 +34,11 @@ const text = computed(() => {
 <template>
   <div class="flex items-center justify-between gap-s-2">
     <p class="min-w-[0] text-caption text-muted-foreground" role="status">{{ text }}</p>
-    <Button variant="secondary" size="sm" :disabled="loading || !isOnline" @click="emit('refresh')">
+    <IconButton v-if="iconRefresh" variant="secondary" size="sm" :label="t('common.refresh')"
+      :disabled="loading || !isOnline" @click="emit('refresh')">
+      <RefreshCw :size="18" aria-hidden="true" />
+    </IconButton>
+    <Button v-else variant="secondary" size="sm" :disabled="loading || !isOnline" @click="emit('refresh')">
       {{ t('common.refresh') }}
     </Button>
   </div>
