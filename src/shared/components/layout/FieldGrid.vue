@@ -5,7 +5,7 @@ import { cn } from '@/shared/lib/utils'
 
 const props = withDefaults(
   defineProps<{
-    cols?: 1 | 2 | 3
+    cols?: 1 | 2 | 3 | 4
     as?: string
     id?: string
     class?: string
@@ -19,7 +19,13 @@ const props = withDefaults(
 )
 
 const gridClass = computed(() =>
-  props.cols === 1 ? 'grid-cols-1' : props.cols === 2 ? 'grid-cols-2' : 'grid-cols-3'
+  props.cols === 1
+    ? 'grid-cols-1'
+    : props.cols === 2
+      ? 'grid-cols-2'
+      : props.cols === 3
+        ? 'grid-cols-3'
+        : 'grid-cols-4'
 )
 </script>
 

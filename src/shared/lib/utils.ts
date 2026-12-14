@@ -7,6 +7,8 @@ const twMerge = extendTailwindMerge({
     classGroups: {
       'font-size': [{ text: ['body', 'label', 'caption', 'h1', 'h2'] }],
     },
+    // The five-step spacing scale (s-1..s-6) so `gap-s-2` correctly overrides `gap-s-3` etc.
+    theme: { spacing: ['s-1', 's-2', 's-3', 's-4', 's-6'] },
   },
 })
 

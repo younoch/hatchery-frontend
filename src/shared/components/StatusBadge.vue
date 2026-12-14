@@ -7,10 +7,15 @@ import type { SyncStatus } from '@/shared/storage/db'
 
 const { t } = useI18n()
 
-const props = defineProps<{
-  status: SyncStatus
-  class?: string
-}>()
+const props = withDefaults(
+  defineProps<{
+    status: SyncStatus
+    // Icon only, sized like IconButton; the text stays for screen readers.
+    iconOnly?: boolean
+    class?: string
+  }>(),
+  { iconOnly: false }
+)
 
 // Full class strings, so Tailwind can see them. Color, icon and text always go together.
 const STYLES: Record<SyncStatus, string> = {
@@ -34,14 +39,16 @@ const label = computed(() => t(`sync.${props.status}`))
   <span
     :class="
       cn(
-        'inline-flex items-center gap-s-1 whitespace-nowrap rounded-full px-s-2 text-caption font-semibold',
+        props.iconOnly
+          ? 'inline-flex h-control aspect-square items-center justify-center rounded-control'
+          : 'inline-flex items-center gap-s-1 whitespace-nowrap rounded-full px-s-2 text-caption font-semibold',
         STYLES[status],
         props.class
       )
     "
   >
     <svg
-      class="h-[0.8125rem] w-[0.8125rem] shrink-0"
+      :class="props.iconOnly ? 'h-[1.25rem] w-[1.25rem]' : 'h-[0.8125rem] w-[0.8125rem] shrink-0'"
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
@@ -52,6 +59,6 @@ const label = computed(() => t(`sync.${props.status}`))
     >
       <path :d="ICONS[status]" />
     </svg>
-    <span>{{ label }}</span>
+    <span :class="props.iconOnly ? 'sr-only' : undefined">{{ label }}</span>
   </span>
 </template>

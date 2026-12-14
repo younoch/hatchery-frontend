@@ -37,7 +37,7 @@ const triggerClasses =
 </script>
 
 <template>
-  <TabsRoot v-model="value" :class="cn('flex w-full flex-col gap-s-3', props.class)">
+  <TabsRoot v-model="value" :class="cn('flex w-full flex-col gap-s-1', props.class)">
     <TabsList
       :class="cn(listClasses, props.listClass)"
       :style="{ '--tab-count': String(Math.max(items.length, 1)) }"

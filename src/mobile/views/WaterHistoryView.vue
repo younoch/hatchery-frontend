@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { liveQuery } from 'dexie'
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { Trash2, Pencil, RotateCcw } from '@lucide/vue'
@@ -59,8 +59,8 @@ function correct(id: string) {
 }
 
 const METRICS = [
-  { name: 'ph', labelKey: 'water.ph', unit: undefined },
   { name: 'temperatureC', labelKey: 'water.temperature', unit: '°C' },
+  { name: 'ph', labelKey: 'water.ph', unit: undefined },
   { name: 'salinityPpt', labelKey: 'water.salinity', unit: 'ppt' },
   { name: 'oxygenMgL', labelKey: 'water.oxygen', unit: 'mg/L' },
 ] as const
@@ -95,6 +95,7 @@ function correctionHint(reading: Reading): string | undefined {
 // lost there.
 const deleteId = ref<string | null>(null)
 const deleteOpen = ref(false)
+const deleteReading = computed(() => readings.value.find(row => row.id === deleteId.value))
 
 function askDelete(id: string) {
   deleteId.value = id
@@ -185,37 +186,39 @@ onBeforeUnmount(() => {
     <CardList :empty="readings.length === 0" empty-key="water.historyEmpty">
       <li v-for="reading in readings" :key="reading.id">
         <Card>
-          <FieldGrid :cols="1">
+          <FieldGrid :cols="1" class="gap-s-2">
             <div class="flex items-center justify-between gap-s-2">
-              <div class="min-w-[0] text-label font-medium text-foreground">
-                {{ formatReadingTime(reading.recordedAt, locale) }}
-                <span class="text-muted-foreground">{{ tankName(reading.tankId) }}</span>
+              <div class="min-w-[0]">
+                <div class="text-label font-medium text-foreground">
+                  {{ formatReadingTime(reading.recordedAt, locale) }}
+                  <span class="text-muted-foreground">{{ tankName(reading.tankId) }}</span>
+                </div>
+                <div v-if="correctionHint(reading)" class="text-caption text-muted-foreground">
+                  {{ correctionHint(reading) }}
+                </div>
               </div>
               <div class="flex shrink-0 items-center gap-s-1">
-                <StatusBadge :status="reading.status" />
-                <IconButton v-if="reading.status === 'failed' && isFixable(reading.errorCode)" variant="secondary"
+                <StatusBadge :status="reading.status" icon-only class="h-small" />
+                <IconButton v-if="reading.status === 'failed' && isFixable(reading.errorCode)" variant="secondary" size="sm"
                   :label="t('water.fixAndResend')" @click="fix(reading.id)">
                   <RotateCcw :size="20" aria-hidden="true" />
                 </IconButton>
-                <IconButton v-if="canCorrect(reading)" variant="secondary" :label="t('water.correct')"
+                <IconButton v-if="canCorrect(reading)" variant="secondary" size="sm" :label="t('water.correct')"
                   @click="correct(reading.id)">
                   <Pencil :size="20" aria-hidden="true" />
                 </IconButton>
-                <IconButton v-if="reading.status === 'failed' || canCorrect(reading)" variant="red-outline"
+                <IconButton v-if="reading.status === 'failed' || canCorrect(reading)" variant="red-outline" size="sm"
                   :label="t('water.delete')" @click="askDelete(reading.id)">
                   <Trash2 :size="20" aria-hidden="true" />
                 </IconButton>
               </div>
             </div>
-            <FieldGrid :cols="2">
+            <FieldGrid :cols="4" class="gap-s-2">
               <Metric v-for="metric in METRICS" :key="metric.name" :label="t(metric.labelKey)"
-                :value="reading[metric.name]" :unit="metric.unit" />
+                :value="reading[metric.name]" :unit="metric.unit" class="min-w-0" />
             </FieldGrid>
             <p v-if="reading.note" class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
               {{ reading.note }}
-            </p>
-            <p v-if="correctionHint(reading)" class="text-caption text-muted-foreground">
-              {{ correctionHint(reading) }}
             </p>
             <p v-if="reading.status === 'failed'" class="text-caption font-medium text-sync-failed">
               {{ t(rejectionMessageKey(reading.errorCode)) }}
@@ -225,7 +228,19 @@ onBeforeUnmount(() => {
       </li>
     </CardList>
     <ConfirmSheet v-model:open="deleteOpen" :title="t('water.deleteTitle')" :message="t('water.deleteMessage')"
-      :confirm-label="t('water.deleteConfirm')" :cancel-label="t('water.deleteCancel')" :busy="deleting"
-      @confirm="confirmDelete" />
+      :confirm-label="t('water.deleteConfirm')" :cancel-label="t('water.deleteCancel')" :busy="deleting" compact centered
+      @confirm="confirmDelete">
+      <div v-if="deleteReading"
+        class="flex flex-col gap-s-2 rounded-control border border-border bg-background px-s-3 py-s-2">
+        <div class="text-label font-medium text-foreground">
+          {{ formatReadingTime(deleteReading.recordedAt, locale) }}
+          <span class="text-muted-foreground">{{ tankName(deleteReading.tankId) }}</span>
+        </div>
+        <FieldGrid :cols="4" class="gap-s-2">
+          <Metric v-for="metric in METRICS" :key="metric.name" :label="t(metric.labelKey)"
+            :value="deleteReading[metric.name]" :unit="metric.unit" class="min-w-0" />
+        </FieldGrid>
+      </div>
+    </ConfirmSheet>
   </PageBody>
 </template>
