@@ -152,10 +152,16 @@
   "auth": {
     "login": {
       "title": "লগইন",
+      "appName": "AquaHatch AI",
+      "subtitle": "এআই-চালিত হ্যাচারি পরিচালনা ও ব্যবস্থাপনা ব্যবস্থা",
       "username": "ইউজারনেম",
+      "usernamePlaceholder": "ইউজারনেম",
       "password": "পাসওয়ার্ড",
+      "passwordPlaceholder": "পাসওয়ার্ড",
       "submit": "লগইন করুন",
-      "submitting": "লগইন হচ্ছে…"
+      "submitting": "লগইন হচ্ছে…",
+      "offlineNote": "ইন্টারনেট ছাড়াও কাজ করে — ইনস্টলযোগ্য PWA",
+      "forgotHint": "পাসওয়ার্ড ভুলে গেছেন? অ্যাডমিনিস্ট্রেটরের সাথে যোগাযোগ করুন"
     },
     "changePassword": {
       "title": "নতুন পাসওয়ার্ড দিন",

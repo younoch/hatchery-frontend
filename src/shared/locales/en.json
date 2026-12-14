@@ -152,10 +152,16 @@
   "auth": {
     "login": {
       "title": "Log in",
+      "appName": "AquaHatch AI",
+      "subtitle": "AI-powered hatchery operations and management system",
       "username": "Username",
+      "usernamePlaceholder": "Username",
       "password": "Password",
+      "passwordPlaceholder": "Password",
       "submit": "Log in",
-      "submitting": "Logging in…"
+      "submitting": "Logging in…",
+      "offlineNote": "Works offline — installable PWA",
+      "forgotHint": "Forgot password? Contact your administrator"
     },
     "changePassword": {
       "title": "Set a new password",

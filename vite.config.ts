@@ -16,8 +16,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'Hatchery',
-        short_name: 'Hatchery',
+        name: 'AquaHatch AI',
+        short_name: 'AquaHatch',
+        description: 'AI-powered hatchery operations and management system',
         lang: 'bn',
         start_url: '/',
         scope: '/',

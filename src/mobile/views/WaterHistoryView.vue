@@ -230,8 +230,7 @@ onBeforeUnmount(() => {
     <ConfirmSheet v-model:open="deleteOpen" :title="t('water.deleteTitle')" :message="t('water.deleteMessage')"
       :confirm-label="t('water.deleteConfirm')" :cancel-label="t('water.deleteCancel')" :busy="deleting" compact centered
       @confirm="confirmDelete">
-      <div v-if="readingToDelete"
-        class="flex flex-col gap-s-2 rounded-control border border-border bg-background px-s-3 py-s-2">
+      <Card v-if="readingToDelete" class="flex flex-col gap-s-2">
         <div class="text-label font-medium text-foreground">
           {{ formatReadingTime(readingToDelete.recordedAt, locale) }}
           <span class="text-muted-foreground">{{ tankName(readingToDelete.tankId) }}</span>
@@ -240,7 +239,7 @@ onBeforeUnmount(() => {
           <Metric v-for="metric in METRICS" :key="metric.name" :label="t(metric.labelKey)"
             :value="readingToDelete[metric.name]" :unit="metric.unit" class="min-w-0" />
         </FieldGrid>
-      </div>
+      </Card>
     </ConfirmSheet>
   </PageBody>
 </template>

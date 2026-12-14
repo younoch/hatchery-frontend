@@ -35,6 +35,9 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', hideWhenA
     :invalid="invalid"
     :error-id="errorId"
   >
+    <template #prefix>
+      <slot name="prefix" />
+    </template>
     <template #suffix>
       <button
         type="button"

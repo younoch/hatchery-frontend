@@ -49,6 +49,9 @@ const wrapperClasses = computed(() =>
 
 <template>
   <div :class="wrapperClasses">
+    <span v-if="$slots.prefix" class="flex shrink-0 items-center pl-s-3 text-muted-foreground">
+      <slot name="prefix" />
+    </span>
     <input
       v-bind="$attrs"
       :id="fieldId"
@@ -69,7 +72,6 @@ const wrapperClasses = computed(() =>
 <style scoped>
 .field-control:focus-within {
   border-color: var(--color-focus);
-  outline: 2px solid var(--color-focus);
-  outline-offset: 0;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-focus) 18%, transparent);
 }
 </style>
