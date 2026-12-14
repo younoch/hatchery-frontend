@@ -31,6 +31,11 @@ window.addEventListener('unhandledrejection', event => {
 i18n.global.locale.value = initialLang
 
 app.mount('#app')
+// The splash in index.html covers the first paint; drop it once the first route has rendered.
+void router.isReady().then(() => {
+  requestAnimationFrame(() => document.getElementById('splash')?.remove())
+})
+// Fire and forget: the splash covers the wait, so start waking the backend at once.
 void wakeServer()
 void requestPersistentStorage()
 void cleanupSyncedReadings()
