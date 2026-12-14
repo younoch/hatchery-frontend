@@ -109,6 +109,13 @@ html[lang='bn'] {
   --color-sync-syncing: #B45309; /* warn */
   --color-sync-failed: #C81E1E; /* bad */
   --color-sync-synced: #15803D; /* ok */
+
+  /* Chart line colors: one neutral hue per metric. Deliberately not the status colors (success,
+     warning, danger), so that a line never looks like an alarm. */
+  --color-chart-1: #6D28D9; /* pH */
+  --color-chart-2: #92400E; /* temperature */
+  --color-chart-3: #475569; /* salinity */
+  --color-chart-4: #1D4ED8; /* oxygen */
 }
 
 @theme inline {

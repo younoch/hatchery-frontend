@@ -47,10 +47,10 @@ const toast = useToast()
 
 // The user's own readings, from the local data (the last 30 days are kept on the phone).
 const METRIC_INFO: { name: MetricName; labelKey: string; unit: string; digits: number; color: ChartColor }[] = [
-  { name: 'ph', labelKey: 'water.ph', unit: '', digits: 2, color: 'primary' },
-  { name: 'temperatureC', labelKey: 'water.temperature', unit: '°C', digits: 1, color: 'warning' },
-  { name: 'salinityPpt', labelKey: 'water.salinity', unit: 'ppt', digits: 1, color: 'success' },
-  { name: 'oxygenMgL', labelKey: 'water.oxygen', unit: 'mg/L', digits: 2, color: 'danger' },
+  { name: 'ph', labelKey: 'water.ph', unit: '', digits: 2, color: 'chart-1' },
+  { name: 'temperatureC', labelKey: 'water.temperature', unit: '°C', digits: 1, color: 'chart-2' },
+  { name: 'salinityPpt', labelKey: 'water.salinity', unit: 'ppt', digits: 1, color: 'chart-3' },
+  { name: 'oxygenMgL', labelKey: 'water.oxygen', unit: 'mg/L', digits: 2, color: 'chart-4' },
 ]
 
 const auth = useAuthStore()

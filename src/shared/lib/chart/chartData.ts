@@ -5,7 +5,7 @@ export type Metric = (typeof METRICS)[number]
 
 // Categorical chart colors, one per metric. Token names only (no hex), mapped to Tailwind
 // classes inside LineChart. Kept separate from the sync/read-range color tokens.
-export type ChartColor = 'primary' | 'success' | 'warning' | 'danger'
+export type ChartColor = 'primary' | 'chart-1' | 'chart-2' | 'chart-3' | 'chart-4'
 
 export interface ChartPoint {
   time: Date // recordedAt

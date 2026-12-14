@@ -20,7 +20,7 @@ Which source wins:
 - He is an experienced frontend developer (about 6 years). Write industry-standard code from the start; do not simplify first and refine later.
 - **Reply in pure Bangla script**, even if he writes Banglish. Short, plain, direct: a recommendation with reasons, honest disagreement, no flattery. Code, identifiers, comments, commit messages, file names, docs and locale keys are in English.
 - **Change format.** Per change: the file path, then `পুরনো:` with the exact old text (copy-searchable in VS Code, no line numbers) and `নতুন:` with the new text. A new file is given in full. **One variant per change** (two variants once caused a duplicate block). When an anchor is uncertain, replace the whole block. Every checkpoint ends with a conventional-commit message, the verify commands and a hand-test list. New file paths are written from the repo root (`src/...`).
-- **Workflow.** Business logic: options and a recommendation, the owner decides, then docs (`PROGRESS.md` standing decisions and rows, this file, `COORDINATION.md`), then code. One small step at a time. If the owner says "all code together", give it together but still docs first.
+- **Workflow.** Business logic: options and a recommendation, the owner decides, then docs (`PROGRESS.md` standing decisions and rows, this file, `COORDINATION.md`), then code. One small step at a time. If the owner says "all code together", give it together but still docs first. Small fixes (bugs, wording, small look changes) get no doc edit: the commit message is the record. Only a remarkable feature, or a decision that binds later code, goes into the docs (owner rule 2026-12-14).
 - The owner runs the verify commands, commits and pushes himself ("push korechi"). The AI never commits or pushes, and never marks a step done before his message.
 - **After every push the AI pulls and audits:** the files exist (also check no file ended up in a wrong folder), the anchors were applied, every used identifier is imported, each top-level locale block appears exactly once (`check:i18n` does not catch duplicate keys), no stray code, the docs rows. Re-give only the missing diffs.
 - No new dependency without asking. Approved extras: `d3-scale`, `d3-shape`, `d3-array` (+ types), `pinia`, `vite-plugin-pwa`, `@lucide/vue`.
@@ -64,7 +64,7 @@ Definition of done: all of the above pass; no hardcoded text, color or spacing; 
 - Primary button uses `primary-600`. Cancel is a red outline button of the same size as Save.
 - At most two columns of fields on a phone; long inputs span the full width; rarely used fields go in a collapsible "more details" section.
 - Water fields are single-column steppers (−, value, +, long-press repeat; typing works). The user's own latest reading for the tank pre-fills them as an unconfirmed (muted italic) value with a "same as last" chip; every field must be confirmed before Save. Step sizes: pH 0.1, temperature 0.5, salinity 1, oxygen 0.1.
-- Sync-status badges show color, icon and text together. Reading-range colors are separate tokens from the sync colors.
+- Sync-status badges show color, icon and text together. Reading-range colors are separate tokens from the sync colors. Chart lines use the neutral `chart-1` to `chart-4` tokens, never the status colors (`success`, `warning`, `danger`): a line must not look like an alarm.
 - The layout classes audit (`scripts/check-layout-classes.mjs`) checks both view files and built CSS.
 
 ## 6. Code map
