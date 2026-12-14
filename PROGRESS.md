@@ -75,7 +75,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 
 **Hosting and cold start**
 - Vercel (frontend) + Render (backend `https://app-hatchery.onrender.com`, sleeps when idle) + Neon (Postgres), all free plans. `vercel.json` rewrites `/api/*` to Render and everything else to `index.html`; `VITE_API_URL` is `https://hatchery-system.vercel.app/api` (one origin, first-party cookie).
-- Timeouts: 10 seconds (sync 20). When the last successful answer is more than 12 minutes old (or there was none since the app started) a request waits up to 90 seconds and, after 4 seconds, a "server is starting" banner shows. `GET /health` once at app start; no periodic ping, no call on coming back to the app.
+- Timeouts: 10 seconds (sync 20). When the last successful answer is more than 12 minutes old (or there was none since the app started) a request waits up to 90 seconds and, after 4 seconds, a "server is starting" banner shows. On online startup, `index.html` sends `GET /health` before app boot; keep the splash until the router is ready and health returns successfully, capped at 4 seconds from the health request start. Then open the app even if Render is still waking. Offline startup does not wait. The splash progress represents this bounded splash interval, not backend readiness. `GET /health` runs once at app start; no periodic ping, no call on coming back to the app.
 
 **Tooling**
 - Native `fetch`; `env.ts` (`src/shared/utils`) stops the app if `VITE_API_URL` is invalid. Lazy route imports. PWA: the precached shell is the offline fallback; only woff2 fonts are precached; the dev styleguide never ships. Server-state errors go through `errorStore`.
