@@ -7119,6 +7119,21 @@
           "newPassword"
         ]
       },
+      "OrganizationListItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
       "MeRoleDto": {
         "type": "object",
         "properties": {
@@ -7154,6 +7169,15 @@
             "type": "string",
             "nullable": true
           },
+          "organization": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OrganizationListItemDto"
+              }
+            ]
+          },
           "permissions": {
             "example": [
               "reading:create"
@@ -7183,6 +7207,7 @@
           "name",
           "isSuperAdmin",
           "organizationId",
+          "organization",
           "permissions",
           "mustChangePassword",
           "role"
@@ -7548,21 +7573,6 @@
         "required": [
           "name",
           "admin"
-        ]
-      },
-      "OrganizationListItemDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "name"
         ]
       },
       "TransferAdminDto": {

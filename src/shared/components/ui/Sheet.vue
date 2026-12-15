@@ -109,6 +109,10 @@ const sheetStyle = computed(() => ({
             <slot />
           </div>
         </div>
+
+        <div v-if="$slots.footer" class="-mx-s-4 -mb-s-4 mt-s-3">
+          <slot name="footer" />
+        </div>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>

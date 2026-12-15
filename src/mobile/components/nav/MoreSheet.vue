@@ -56,12 +56,6 @@ async function logout() {
       <slot name="trigger" />
     </template>
 
-    <p v-if="offlineReady"
-      class="flex items-center gap-s-2 rounded-control bg-success-soft px-s-3 py-s-2 text-caption font-medium text-sync-synced">
-      <Check :size="16" aria-hidden="true" class="shrink-0" />
-      <span>{{ t('pwa.offlineReady') }}</span>
-    </p>
-
     <div class="flex flex-col divide-y divide-border overflow-hidden rounded-card border border-border">
       <button v-if="canInstall" type="button"
         class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
@@ -117,5 +111,13 @@ async function logout() {
         <span class="flex-1 text-body font-medium text-danger">{{ t('auth.logout') }}</span>
       </button>
     </div>
+
+    <template #footer>
+      <p v-if="offlineReady"
+        class="flex items-center justify-center gap-s-2 bg-success-soft px-s-4 py-s-3 text-caption font-medium text-sync-synced">
+        <Check :size="16" aria-hidden="true" class="shrink-0" />
+        <span>{{ t('pwa.offlineReady') }}</span>
+      </p>
+    </template>
   </Sheet>
 </template>

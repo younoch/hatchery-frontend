@@ -104,6 +104,7 @@ export const useAuthStore = defineStore('auth', () => {
       username: local.username,
       name: null,
       organizationId: local.organizationId,
+      organizationName: local.organizationName ?? null,
       roleName: null,
       permissions: local.permissions,
       isSuperAdmin: local.isSuperAdmin,

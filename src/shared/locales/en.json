@@ -44,8 +44,16 @@
   "nav": {
     "waterQuality": "Water Quality",
     "dashboard": "Dashboard",
+    "profile": "Profile",
     "main": "Main navigation",
     "more": "More"
+  },
+  "profile": {
+    "organization": "Organization",
+    "role": "Role",
+    "superAdmin": "Super admin",
+    "permissions": "Permissions",
+    "noPermissions": "No permissions"
   },
   "pwa": {
     "offlineReady": "Ready for offline use",

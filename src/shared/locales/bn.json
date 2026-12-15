@@ -44,8 +44,16 @@
   "nav": {
     "waterQuality": "পানির মান",
     "dashboard": "ড্যাশবোর্ড",
+    "profile": "প্রোফাইল",
     "main": "মূল নেভিগেশন",
     "more": "আরও"
+  },
+  "profile": {
+    "organization": "সংস্থা",
+    "role": "ভূমিকা",
+    "superAdmin": "সুপার অ্যাডমিন",
+    "permissions": "পারমিশন",
+    "noPermissions": "কোনো পারমিশন নেই"
   },
   "pwa": {
     "offlineReady": "অফলাইনের জন্য তৈরি",

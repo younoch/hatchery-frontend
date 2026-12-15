@@ -7,7 +7,7 @@ It records what each side asks of the other (requests and demands), recommendati
 ## Rules
 
 1. **Identical copies.** Any edit in one repo is copied to the other repo in the same working session, with the commit message `docs: update coordination log`. Check from the frontend repo: `diff ../app.hatchery/COORDINATION.md COORDINATION.md`.
-2. **Closed rows are removed.** Add rows and change statuses. A row may be removed once it is `done`, `declined` or `superseded` and its substance lives in `progress.md` or the frontend docs. `open` and `accepted` rows stay. Never renumber or reorder; IDs only go up (next: F→B-36, B→F-43).
+2. **Closed rows are removed.** Add rows and change statuses. A row may be removed once it is `done`, `declined` or `superseded` and its substance lives in `progress.md` or the frontend docs. `open` and `accepted` rows stay. Never renumber or reorder; IDs only go up (next: F→B-36, B→F-44).
 3. **IDs.** `B→F-nn` = backend to frontend; `F→B-nn` = frontend to backend.
 4. **Types.** *Request/Demand* = the receiver should do it. *Recommendation* = the receiver may decline, with a reason. *Question* = needs an answer. *Notice* = announcement of a change.
 5. **Status.** `open` → `accepted` → `done`; or `declined` (reason in Note), `superseded` (say by which ID). The receiver sets the status; the sender may reopen.
@@ -30,8 +30,7 @@ It records what each side asks of the other (requests and demands), recommendati
 
 | ID | Date | Type | Item | Status | Ref / Note |
 |---|---|---|---|---|---|
-
-(no open rows)
+| B→F-43 | 2026-12-15 | Notice | `GET /users/me` now also returns `organization: { id, name } \| null` (`null` for the super admin). It only adds a field, so nothing breaks; the organization name no longer needs a second request | open | `progress.md` |
 
 ## Frontend → Backend
 

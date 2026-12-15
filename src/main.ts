@@ -9,6 +9,7 @@ import { cleanupSyncedReadings, requestPersistentStorage } from '@/shared/storag
 import { router } from './router'
 import { initPwa } from '@/shared/composables/usePwa'
 import { wakeServer } from '@/shared/api/healthApi'
+import { markServerAnswered } from '@/shared/api/serverStatus'
 import { startSync } from '@/shared/lib/syncRunner'
 import { startTankSync } from '@/shared/lib/tankSync'
 import { useErrorStore } from '@/shared/stores/errorStore'
@@ -35,6 +36,12 @@ const startupWindow = window as Window & {
   __serverWakePromise?: Promise<boolean>
   __serverWakeStartedAt?: number
 }
+
+// The raw health request of index.html does not go through request(): tell the status module
+// that the server answered, so the first real request does not wait as if it were asleep.
+void startupWindow.__serverWakePromise?.then(isHealthy => {
+  if (isHealthy) markServerAnswered()
+})
 
 function waitForStartupHealth(): Promise<void> {
   const healthPromise = startupWindow.__serverWakePromise

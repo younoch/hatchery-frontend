@@ -48,6 +48,7 @@ export interface LocalSession {
   permissions: string[] // snapshot from the last successful /users/me
   isSuperAdmin: boolean
   organizationId: string | null
+  organizationName: string | null
   mustChangePassword: boolean
   savedAt: string // ISO, phone clock
 }

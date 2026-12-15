@@ -11,6 +11,7 @@ export async function saveLocalSession(user: AuthUser): Promise<void> {
     permissions: user.permissions,
     isSuperAdmin: user.isSuperAdmin,
     organizationId: user.organizationId,
+    organizationName: user.organizationName,
     mustChangePassword: user.mustChangePassword,
     savedAt: new Date().toISOString(),
   })

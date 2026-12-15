@@ -15,6 +15,7 @@ export interface AuthUser {
   username: string
   name: string | null
   organizationId: string | null
+  organizationName: string | null
   roleName: string | null
   permissions: string[]
   isSuperAdmin: boolean
@@ -52,6 +53,7 @@ export const meSchema = z
     name: z.string().nullable(),
     isSuperAdmin: z.boolean(),
     organizationId: z.string().nullable(),
+    organization: z.object({ id: z.string(), name: z.string() }).nullable(),
     permissions: z.array(z.string()),
     mustChangePassword: z.boolean(),
     role: z.object({ name: z.string() }).nullable(),
@@ -61,6 +63,7 @@ export const meSchema = z
     username: me.username,
     name: me.name,
     organizationId: me.organizationId,
+    organizationName: me.organization?.name ?? null,
     roleName: me.role?.name ?? null,
     permissions: me.permissions,
     isSuperAdmin: me.isSuperAdmin,

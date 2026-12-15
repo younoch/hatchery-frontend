@@ -20,4 +20,11 @@ export const navItems: NavItem[] = [
     to: '/m/dashboard',
     iconPath: 'M3 3v18h18M7 15l4-4 3 3 5-6',
   },
+  {
+    key: 'profile',
+    labelKey: 'nav.profile',
+    to: '/m/profile',
+    iconPath:
+      'M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8zM5.5 21c0-4.2 2.9-6.5 6.5-6.5s6.5 2.3 6.5 6.5',
+  },
 ]
