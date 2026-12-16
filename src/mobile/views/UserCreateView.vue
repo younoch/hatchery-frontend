@@ -211,7 +211,7 @@ onMounted(() => {
               type="tel"
               inputmode="tel"
               autocomplete="tel"
-              maxlength="16"
+              maxlength="32"
               :invalid="hasError"
               :error-id="errorId"
             />
