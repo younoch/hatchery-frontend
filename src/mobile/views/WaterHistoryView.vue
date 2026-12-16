@@ -94,6 +94,11 @@ function updateScrollShadow(): void {
   hasScrolled.value = (scrollContainer?.scrollTop ?? 0) > 0
 }
 
+const authorFilterClass = computed(
+  () =>
+    `author-filter-sticky z-10 bg-background transition-shadow${hasScrolled.value ? ' shadow-sm' : ''}`
+)
+
 const canReadOrganization = computed(
   () => auth.canUseOrganization && auth.hasPermission('reading:read-all')
 )
@@ -394,10 +399,7 @@ onBeforeUnmount(() => {
       <FieldGrid
         v-if="canReadOrganization"
         :cols="1"
-        :class="[
-          'author-filter-sticky z-10 bg-background transition-shadow',
-          { 'shadow-sm': hasScrolled },
-        ]"
+        :class="authorFilterClass"
       >
         <Field
           :label="t('dashboard.author')"
