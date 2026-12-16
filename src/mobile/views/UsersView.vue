@@ -111,7 +111,7 @@ onMounted(() => void load())
               </IconButton>
             </div>
             <p class="text-caption text-muted-foreground [overflow-wrap:anywhere]">
-              {{ user.email }}
+              {{ user.email ?? t('profile.notProvided') }}
             </p>
             <p v-if="!user.isActive" class="text-caption font-medium text-sync-failed">
               {{ t('manage.inactive') }}

@@ -1,8 +1,16 @@
 import { z } from 'zod'
 
-// Only "filled in" is checked here; the backend's rules answer as codes next to the field.
+import {
+  profileAddressFieldSchema,
+  profileNameFieldSchema,
+  profilePhoneFieldSchema,
+} from '@/shared/schemas/userFields.schema'
+
+// User field limits and phone format follow OpenAPI; role and status are checked for presence.
 export const updateUserFormSchema = z.object({
-  name: z.string().trim(),
+  name: profileNameFieldSchema,
+  phone: profilePhoneFieldSchema,
+  address: profileAddressFieldSchema,
   roleId: z.string().min(1, 'validation.required'),
   status: z.enum(['active', 'inactive']),
 })

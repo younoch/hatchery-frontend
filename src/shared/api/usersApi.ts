@@ -1,4 +1,5 @@
 import { authedRequest } from '@/shared/api/authedRequest'
+import { meSchema, type UpdateOwnProfileInput } from '@/shared/schemas/auth.schema'
 import {
   managedUserSchema,
   messageSchema,
@@ -18,6 +19,19 @@ export function fetchUsers(options: { page: number; pageSize: number }) {
 
 export function createUser(input: CreateUserInput) {
   return authedRequest({ method: 'POST', path: '/users', body: input, schema: managedUserSchema })
+}
+
+export function fetchOwnProfile() {
+  return authedRequest({ path: '/users/me', schema: meSchema })
+}
+
+export function updateOwnProfile(input: UpdateOwnProfileInput) {
+  return authedRequest({
+    method: 'PATCH',
+    path: '/users/me',
+    body: input,
+    schema: meSchema,
+  })
 }
 
 export function updateUser(id: string, input: UpdateUserInput) {

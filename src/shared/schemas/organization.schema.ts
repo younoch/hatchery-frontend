@@ -17,8 +17,10 @@ export const createdOrganizationSchema = z.object({
   admin: z.object({
     id: z.string(),
     username: z.string(),
-    email: z.string(),
+    email: z.string().nullable(),
     name: z.string().nullable(),
+    phone: z.string().nullable(),
+    address: z.string().nullable(),
   }),
 })
 
@@ -30,8 +32,10 @@ export interface CreateOrganizationInput {
   name: string
   admin: {
     username: string
-    email: string
+    email?: string
     name?: string
+    phone?: string | null
+    address?: string | null
     temporaryPassword: string
   }
 } 

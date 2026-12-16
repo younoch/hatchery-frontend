@@ -1,12 +1,20 @@
 import { z } from 'zod'
 
-// Only "filled in" is checked here; the rules belong to the backend, which answers with codes
-// that the form shows next to the field.
+import {
+  profileAddressFieldSchema,
+  profileNameFieldSchema,
+  profilePhoneFieldSchema,
+} from '@/shared/schemas/userFields.schema'
+
+// Organization names and temporary passwords are validated by the backend; admin contact fields
+// follow the documented limits and phone format.
 export const createOrganizationFormSchema = z.object({
   orgName: z.string().trim().min(1, 'validation.required'),
   username: z.string().trim().toLowerCase().min(1, 'validation.required'),
-  email: z.string().trim().min(1, 'validation.required'),
-  adminName: z.string().trim(),
+  email: z.string().trim(),
+  adminName: profileNameFieldSchema,
+  phone: profilePhoneFieldSchema,
+  address: profileAddressFieldSchema,
   temporaryPassword: z.string().min(1, 'validation.required'),
 })
 

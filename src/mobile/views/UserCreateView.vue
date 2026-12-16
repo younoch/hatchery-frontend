@@ -55,6 +55,8 @@ const { errors, defineField, handleSubmit, setFieldError, setFieldValue } = useF
     username: '',
     email: '',
     name: '',
+    phone: '',
+    address: '',
     roleId: '',
     temporaryPassword: generateTemporaryPassword(),
   },
@@ -64,6 +66,8 @@ const config = { validateOnModelUpdate: false }
 const [username] = defineField('username', config)
 const [email] = defineField('email', config)
 const [name] = defineField('name', config)
+const [phone] = defineField('phone', config)
+const [address] = defineField('address', config)
 const [roleId] = defineField('roleId', config)
 const [temporaryPassword] = defineField('temporaryPassword', config)
 
@@ -112,8 +116,10 @@ const onSubmit = handleSubmit(async values => {
   try {
     const user = await createUser({
       username: values.username,
-      email: values.email,
+      ...(values.email ? { email: values.email } : {}),
       ...(values.name ? { name: values.name } : {}),
+      ...(values.phone ? { phone: values.phone } : {}),
+      ...(values.address ? { address: values.address } : {}),
       roleId: values.roleId,
       temporaryPassword: values.temporaryPassword,
     })
@@ -172,7 +178,7 @@ onMounted(() => {
             />
           </template>
         </Field>
-        <Field :label="t('manage.email')" :error-key="errors.email" required>
+        <Field :label="t('manage.emailOptional')" :error-key="errors.email">
           <template #default="{ id, errorId, hasError }">
             <Input
               :id="id"
@@ -191,6 +197,33 @@ onMounted(() => {
               :id="id"
               v-model="name"
               autocomplete="off"
+              maxlength="100"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.phone')" :error-key="errors.phone">
+          <template #default="{ id, errorId, hasError }">
+            <Input
+              :id="id"
+              v-model="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="16"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.address')" :error-key="errors.address">
+          <template #default="{ id, errorId, hasError }">
+            <Input
+              :id="id"
+              v-model="address"
+              autocomplete="street-address"
+              maxlength="200"
               :invalid="hasError"
               :error-id="errorId"
             />

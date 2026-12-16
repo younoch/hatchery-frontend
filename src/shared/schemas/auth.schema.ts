@@ -13,13 +13,22 @@ export interface ChangePasswordInput {
 export interface AuthUser {
   id: string
   username: string
+  email?: string | null
   name: string | null
+  phone?: string | null
+  address?: string | null
   organizationId: string | null
   organizationName: string | null
   roleName: string | null
   permissions: string[]
   isSuperAdmin: boolean
   mustChangePassword: boolean
+}
+
+export interface UpdateOwnProfileInput {
+  name?: string | null
+  phone?: string | null
+  address?: string | null
 }
 
 // Success envelope: { success, statusCode, data, timestamp }
@@ -50,7 +59,10 @@ export const meSchema = z
   .object({
     id: z.string(),
     username: z.string(),
+    email: z.string().nullable(),
     name: z.string().nullable(),
+    phone: z.string().nullable(),
+    address: z.string().nullable(),
     isSuperAdmin: z.boolean(),
     organizationId: z.string().nullable(),
     organization: z.object({ id: z.string(), name: z.string() }).nullable(),
@@ -61,7 +73,10 @@ export const meSchema = z
   .transform((me): AuthUser => ({
     id: me.id,
     username: me.username,
+    email: me.email,
     name: me.name,
+    phone: me.phone,
+    address: me.address,
     organizationId: me.organizationId,
     organizationName: me.organization?.name ?? null,
     roleName: me.role?.name ?? null,

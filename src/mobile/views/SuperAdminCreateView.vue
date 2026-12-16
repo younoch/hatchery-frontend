@@ -43,6 +43,8 @@ const { errors, defineField, handleSubmit, setFieldError, setFieldValue } = useF
     username: '',
     email: '',
     adminName: '',
+    phone: '',
+    address: '',
     temporaryPassword: generateTemporaryPassword(),
   },
 })
@@ -52,6 +54,8 @@ const [orgName] = defineField('orgName', config)
 const [username] = defineField('username', config)
 const [email] = defineField('email', config)
 const [adminName] = defineField('adminName', config)
+const [phone] = defineField('phone', config)
+const [address] = defineField('address', config)
 const [temporaryPassword] = defineField('temporaryPassword', config)
 
 function newPassword(): void {
@@ -66,7 +70,13 @@ function formFieldOf(backendField: string): FormField | null {
   if (backendField === 'name') return 'orgName'
   const base = backendField.replace(/^admin\./, '')
   if (base === 'name') return 'adminName'
-  if (base === 'username' || base === 'email' || base === 'temporaryPassword') return base
+  if (
+    base === 'username' ||
+    base === 'email' ||
+    base === 'phone' ||
+    base === 'address' ||
+    base === 'temporaryPassword'
+  ) return base
   return null
 }
 
@@ -100,8 +110,10 @@ const onSubmit = handleSubmit(async values => {
       name: values.orgName,
       admin: {
         username: values.username,
-        email: values.email,
+        ...(values.email ? { email: values.email } : {}),
         ...(values.adminName ? { name: values.adminName } : {}),
+        ...(values.phone ? { phone: values.phone } : {}),
+        ...(values.address ? { address: values.address } : {}),
         temporaryPassword: values.temporaryPassword,
       },
     })
@@ -160,7 +172,7 @@ function done(): void {
             />
           </template>
         </Field>
-        <Field :label="t('manage.email')" :error-key="errors.email" required>
+        <Field :label="t('manage.emailOptional')" :error-key="errors.email">
           <template #default="{ id, errorId, hasError }">
             <Input
               :id="id"
@@ -179,6 +191,33 @@ function done(): void {
               :id="id"
               v-model="adminName"
               autocomplete="off"
+              maxlength="100"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.phone')" :error-key="errors.phone">
+          <template #default="{ id, errorId, hasError }">
+            <Input
+              :id="id"
+              v-model="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="16"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.address')" :error-key="errors.address">
+          <template #default="{ id, errorId, hasError }">
+            <Input
+              :id="id"
+              v-model="address"
+              autocomplete="street-address"
+              maxlength="200"
               :invalid="hasError"
               :error-id="errorId"
             />

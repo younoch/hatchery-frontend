@@ -6,8 +6,10 @@ export const roleRefSchema = z.object({ id: z.string(), name: z.string() })
 export const managedUserSchema = z.object({
   id: z.string(),
   username: z.string(),
-  email: z.string(),
+  email: z.string().nullable(),
   name: z.string().nullable(),
+  phone: z.string().nullable(),
+  address: z.string().nullable(),
   isActive: z.boolean(),
   mustChangePassword: z.boolean(),
   organizationId: z.string().nullable(),
@@ -37,8 +39,10 @@ export type PaginationMeta = z.infer<typeof paginationMetaSchema>
 // shows the codes it answers with (`invalid_username`, `username_taken`, `weak_password`, ...).
 export interface CreateUserInput {
   username: string
-  email: string
+  email?: string
   name?: string
+  phone?: string | null
+  address?: string | null
   roleId: string
   temporaryPassword: string
 }
@@ -47,4 +51,6 @@ export interface UpdateUserInput {
   roleId?: string
   isActive?: boolean
   name?: string
+  phone?: string | null
+  address?: string | null
 }

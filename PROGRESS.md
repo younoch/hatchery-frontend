@@ -23,6 +23,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 |---|---|---|
 | 27 | Verification pass (`VERIFICATION.md`, groups A to J; the five-day offline test is skipped and replaced by an overnight test, H5, and a storage check, H6) | in progress |
 | 38 | Water History: permission-gated organization readings, author filter and initials badge | in review |
+| 39 | Own profile editing through `PATCH /users/me` | in review |
 
 ## After the pilot
 
@@ -39,6 +40,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 - Water reading: `ph`, `temperatureC`, `salinityPpt`, `oxygenMgL`, optional `note` (max 200 characters), `tankId` (UUID), `recordedAt`. One fixed unit each, no conversion.
 - Validation refuses only impossible values: pH 0 to 14, temperature 0 to 60, salinity 0 to 100, oxygen 0 to 30. `recordedAt` more than 5 minutes ahead or before 2020-01-01 is refused. If the phone and server clocks differ by more than 5 minutes the form warns (never blocks).
 - The last value has no age limit: the user's own newest reading of the tank pre-fills the fields, unconfirmed, and every save replaces it.
+- Users can edit their own name, phone and address from Profile through `PATCH /users/me`; username and email are read-only. Empty values clear nullable fields. Saving requires an online request; no offline edit queue.
 - Permission keys: `user:read user:create user:write user:reset-password organization-role:write tank:create tank:write reading:create reading:read-all`. Password rules (6 to 72 characters, letter and digit) belong to the backend.
 
 **Auth and session**

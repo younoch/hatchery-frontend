@@ -53,7 +53,15 @@
     "role": "Role",
     "superAdmin": "Super admin",
     "permissions": "Permissions",
-    "noPermissions": "No permissions"
+    "noPermissions": "No permissions",
+    "edit": "Edit profile",
+    "editTitle": "Edit profile",
+    "saved": "Profile saved.",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "address": "Address",
+    "notProvided": "Not provided"
   },
   "pwa": {
     "offlineReady": "Ready for offline use",
@@ -91,6 +99,11 @@
     "required": "Enter a value",
     "passwordMismatch": "The two passwords do not match.",
     "number": "Enter a number",
+    "userFields": {
+      "nameTooLong": "Name must be at most 100 characters.",
+      "phoneInvalid": "Enter a valid phone number.",
+      "addressTooLong": "Address must be at most 200 characters."
+    },
     "ph": {
       "outOfRange": "Enter a value between {min} and {max}"
     },
@@ -263,7 +276,10 @@
     "newUserTitle": "New user",
     "username": "Username",
     "email": "Email",
+    "emailOptional": "Email (optional)",
     "name": "Name (optional)",
+    "phone": "Phone (optional)",
+    "address": "Address (optional)",
     "role": "Role",
     "chooseRole": "Choose a role",
     "temporaryPassword": "Temporary password",

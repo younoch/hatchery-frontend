@@ -43,6 +43,11 @@ export const useAuthStore = defineStore('auth', () => {
     status.value = 'authenticated'
   }
 
+  async function applyProfileUpdate(next: AuthUser): Promise<void> {
+    setSession(next)
+    await persistSession(next)
+  }
+
   // Ends the session and clears everything stored on this phone (readings and session), so the
   // next user starts from nothing. Used by logout and by a forced logout (the session ended or
   // the user is inactive): unsent readings are lost, by decision.
@@ -179,6 +184,7 @@ export const useAuthStore = defineStore('auth', () => {
     login,
     changePassword,
     reloadUser,
+    applyProfileUpdate,
     bootstrap,
     logout,
     clearSession,

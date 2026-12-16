@@ -53,7 +53,15 @@
     "role": "ভূমিকা",
     "superAdmin": "সুপার অ্যাডমিন",
     "permissions": "পারমিশন",
-    "noPermissions": "কোনো পারমিশন নেই"
+    "noPermissions": "কোনো পারমিশন নেই",
+    "edit": "প্রোফাইল ঠিক করুন",
+    "editTitle": "প্রোফাইল ঠিক করুন",
+    "saved": "প্রোফাইল সংরক্ষণ হয়েছে।",
+    "name": "নাম",
+    "email": "ইমেইল",
+    "phone": "ফোন",
+    "address": "ঠিকানা",
+    "notProvided": "দেওয়া নেই"
   },
   "pwa": {
     "offlineReady": "অফলাইনের জন্য তৈরি",
@@ -91,6 +99,11 @@
     "required": "মান লিখুন",
     "passwordMismatch": "দুটো পাসওয়ার্ড মেলেনি।",
     "number": "সংখ্যা লিখুন",
+    "userFields": {
+      "nameTooLong": "নাম সর্বোচ্চ ১০০ অক্ষর হতে পারবে।",
+      "phoneInvalid": "সঠিক ফোন নম্বর লিখুন।",
+      "addressTooLong": "ঠিকানা সর্বোচ্চ ২০০ অক্ষর হতে পারবে।"
+    },
     "ph": {
       "outOfRange": "{min} থেকে {max} এর মধ্যে লিখুন"
     },
@@ -263,7 +276,10 @@
     "newUserTitle": "নতুন ইউজার",
     "username": "ইউজারনেম",
     "email": "ইমেইল",
+    "emailOptional": "ইমেইল (ঐচ্ছিক)",
     "name": "নাম (ঐচ্ছিক)",
+    "phone": "ফোন (ঐচ্ছিক)",
+    "address": "ঠিকানা (ঐচ্ছিক)",
     "role": "ভূমিকা",
     "chooseRole": "ভূমিকা বাছুন",
     "temporaryPassword": "অস্থায়ী পাসওয়ার্ড",

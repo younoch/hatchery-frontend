@@ -75,11 +75,19 @@ const statusOptions = computed(() => [
 
 const { errors, defineField, handleSubmit, setFieldError, resetForm } = useForm({
   validationSchema: toTypedSchema(updateUserFormSchema),
-  initialValues: { name: '', roleId: '', status: 'active' as 'active' | 'inactive' },
+  initialValues: {
+    name: '',
+    phone: '',
+    address: '',
+    roleId: '',
+    status: 'active' as 'active' | 'inactive',
+  },
 })
 
 const config = { validateOnModelUpdate: false }
 const [name] = defineField('name', config)
+const [phone] = defineField('phone', config)
+const [address] = defineField('address', config)
 const [roleId] = defineField('roleId', config)
 const [status] = defineField('status', config)
 
@@ -87,6 +95,8 @@ function fillForm(current: ManagedUser): void {
   resetForm({
     values: {
       name: current.name ?? '',
+      phone: current.phone ?? '',
+      address: current.address ?? '',
       roleId: current.role?.id ?? '',
       status: current.isActive ? 'active' : 'inactive',
     },
@@ -156,6 +166,10 @@ const onSubmit = handleSubmit(async values => {
   // Only what changed is sent.
   const changes: UpdateUserInput = {}
   if (values.name !== (current.name ?? '')) changes.name = values.name
+  const updatedPhone = values.phone || null
+  if (updatedPhone !== (current.phone ?? null)) changes.phone = updatedPhone
+  const updatedAddress = values.address || null
+  if (updatedAddress !== (current.address ?? null)) changes.address = updatedAddress
   if (values.roleId !== (current.role?.id ?? '')) changes.roleId = values.roleId
   const active = values.status === 'active'
   if (active !== current.isActive) changes.isActive = active
@@ -179,10 +193,13 @@ const onSubmit = handleSubmit(async values => {
       await auth.clearSession()
       return
     }
-    const messages = fieldMessages(error, ['name', 'roleId', 'isActive'])
+    const messages = fieldMessages(error, ['name', 'phone', 'address', 'roleId', 'isActive'])
     const entries = Object.entries(messages)
     for (const [field, key] of entries) {
-      setFieldError(field === 'isActive' ? 'status' : (field as 'name' | 'roleId'), key)
+      setFieldError(
+        field === 'isActive' ? 'status' : (field as 'name' | 'phone' | 'address' | 'roleId'),
+        key
+      )
     }
     if (entries.length === 0) toast.error(errorMessageKey(error))
   } finally {
@@ -247,7 +264,7 @@ onMounted(async () => {
         </p>
         <p class="text-caption text-muted-foreground">{{ t('manage.email') }}</p>
         <p class="text-body font-semibold text-foreground [overflow-wrap:anywhere]">
-          {{ user.email }}
+          {{ user.email ?? t('profile.notProvided') }}
         </p>
         <Field :label="t('manage.name')" :error-key="errors.name">
           <template #default="{ id: fieldId, errorId, hasError }">
@@ -255,6 +272,33 @@ onMounted(async () => {
               :id="fieldId"
               v-model="name"
               autocomplete="off"
+              maxlength="100"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.phone')" :error-key="errors.phone">
+          <template #default="{ id: fieldId, errorId, hasError }">
+            <Input
+              :id="fieldId"
+              v-model="phone"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="16"
+              :invalid="hasError"
+              :error-id="errorId"
+            />
+          </template>
+        </Field>
+        <Field :label="t('manage.address')" :error-key="errors.address">
+          <template #default="{ id: fieldId, errorId, hasError }">
+            <Input
+              :id="fieldId"
+              v-model="address"
+              autocomplete="street-address"
+              maxlength="200"
               :invalid="hasError"
               :error-id="errorId"
             />

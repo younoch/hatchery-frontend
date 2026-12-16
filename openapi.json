@@ -1428,6 +1428,197 @@
           "Users"
         ],
         "x-works-while-must-change-password": true
+      },
+      "patch": {
+        "operationId": "UserController_updateOwnProfile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOwnProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "statusCode",
+                    "data",
+                    "timestamp"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "statusCode": {
+                      "type": "integer",
+                      "example": 200
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/MeResponseDto"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request: validation_failed, bad_request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponseDto"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "integer",
+                          "enum": [
+                            400
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "validation_failed",
+                            "bad_request"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in: unauthorized, user_inactive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponseDto"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "integer",
+                          "enum": [
+                            401
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "unauthorized",
+                            "user_inactive"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed: must_change_password",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponseDto"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "integer",
+                          "enum": [
+                            403
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "must_change_password"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited: rate_limited",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before the next request",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponseDto"
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "integer",
+                          "enum": [
+                            429
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "rate_limited"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access-token": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
       }
     },
     "/users": {
@@ -7153,12 +7344,21 @@
             "type": "string"
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "username": {
             "type": "string"
           },
           "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
             "type": "string",
             "nullable": true
           },
@@ -7205,6 +7405,8 @@
           "email",
           "username",
           "name",
+          "phone",
+          "address",
           "isSuperAdmin",
           "organizationId",
           "organization",
@@ -7212,6 +7414,30 @@
           "mustChangePassword",
           "role"
         ]
+      },
+      "UpdateOwnProfileDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "example": "Rahim Uddin",
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "+8801712345678",
+            "pattern": "^\\+?[1-9]\\d{6,14}$",
+            "maxLength": 16
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "example": "House 12, Road 5",
+            "maxLength": 200
+          }
+        }
       },
       "RoleRefDto": {
         "type": "object",
@@ -7239,9 +7465,18 @@
             "type": "string"
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
             "type": "string",
             "nullable": true
           },
@@ -7274,6 +7509,8 @@
           "username",
           "email",
           "name",
+          "phone",
+          "address",
           "isActive",
           "mustChangePassword",
           "organizationId",
@@ -7328,6 +7565,19 @@
             "example": "Rahim Uddin",
             "maxLength": 100
           },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "+8801712345678",
+            "pattern": "^\\+?[1-9]\\d{6,14}$",
+            "maxLength": 16
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "example": "House 12, Road 5",
+            "maxLength": 200
+          },
           "roleId": {
             "type": "string",
             "format": "uuid"
@@ -7348,7 +7598,6 @@
         },
         "required": [
           "username",
-          "email",
           "roleId",
           "temporaryPassword"
         ]
@@ -7367,6 +7616,19 @@
             "type": "string",
             "example": "Rahim Uddin",
             "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "+8801712345678",
+            "pattern": "^\\+?[1-9]\\d{6,14}$",
+            "maxLength": 16
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "example": "House 12, Road 5",
+            "maxLength": 200
           }
         }
       },
@@ -7490,9 +7752,18 @@
             "type": "string"
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "nullable": true
           },
           "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "address": {
             "type": "string",
             "nullable": true
           }
@@ -7501,7 +7772,9 @@
           "id",
           "username",
           "email",
-          "name"
+          "name",
+          "phone",
+          "address"
         ]
       },
       "OrganizationCreatedDto": {
@@ -7543,6 +7816,19 @@
             "example": "Rahim Uddin",
             "maxLength": 100
           },
+          "phone": {
+            "type": "string",
+            "nullable": true,
+            "example": "+8801712345678",
+            "pattern": "^\\+?[1-9]\\d{6,14}$",
+            "maxLength": 16
+          },
+          "address": {
+            "type": "string",
+            "nullable": true,
+            "example": "House 12, Road 5",
+            "maxLength": 200
+          },
           "temporaryPassword": {
             "type": "string",
             "example": "temp1234",
@@ -7554,7 +7840,6 @@
         },
         "required": [
           "username",
-          "email",
           "temporaryPassword"
         ]
       },

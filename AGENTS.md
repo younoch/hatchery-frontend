@@ -75,6 +75,7 @@ Definition of done: all of the above pass; no hardcoded text, color or spacing; 
 - `src/shared/lib/`: `syncEngine`, `syncRunner`, `restoreReadings`, `tankSync`, `syncState`, `correction`, `clockSkew`, `tempPassword`, `rejection`, `userRole`, `datetime`, `chart/` (`chartData`, `orgChartData`, `orgDashboardCache`).
 - `src/shared/schemas/`: Zod schemas. `src/shared/locales/`: `bn.json`, `en.json` (`check:i18n` compares them).
 - `src/mobile/views/`, `src/mobile/router/routes.ts`, `src/mobile/layouts/MobileShell.vue`; the root guard is in `src/router/index.ts` (private routes, forced password change, `superAdminOnly`).
+- Own profile: `/m/profile` and `/m/profile/edit`; `PATCH /users/me` updates the signed-in user's name, phone and address only.
 - Hidden super admin area: `/m/super-admin` (organizations), `/m/super-admin/new`, `/m/super-admin/roles`, `/m/super-admin/roles/new`, `/m/super-admin/roles/:id`. Only typing the URL or a button inside that area leads there. Check: `grep -rn "super-admin" src` finds only `routes.ts` and the `SuperAdmin*View.vue` files.
 
 ## 7. Where to test

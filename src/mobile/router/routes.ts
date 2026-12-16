@@ -38,6 +38,11 @@ export const mobileRoutes: RouteRecordRaw[] = [
         meta: { titleKey: 'nav.profile' },
       },
       {
+        path: 'profile/edit',
+        component: () => import('@/mobile/views/ProfileEditView.vue'),
+        meta: { titleKey: 'profile.editTitle' },
+      },
+      {
         path: 'manage/users',
         component: () => import('@/mobile/views/UsersView.vue'),
         meta: { titleKey: 'manage.usersTitle' },
