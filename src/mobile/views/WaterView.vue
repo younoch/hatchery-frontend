@@ -48,10 +48,12 @@ onBeforeUnmount(() => unsubscribe?.())
 </script>
 
 <template>
-  <div class="flex min-h-[100%] flex-col">
-    <PageBody class="sticky top-0 z-20 bg-background">
-      <Tabs v-model="tab" :items="items" />
-    </PageBody>
+  <div class="flex h-max min-h-[100%] flex-col">
+    <div class="water-tab-sticky">
+      <PageBody>
+        <Tabs v-model="tab" :items="items" class="gap-0" />
+      </PageBody>
+    </div>
 
     <!-- v-show, not v-if: the form stays mounted so typed values and confirmations survive a tab switch -->
     <div v-show="tab === 'new'" class="flex flex-1 flex-col">
@@ -62,3 +64,15 @@ onBeforeUnmount(() => unsubscribe?.())
     </div>
   </div>
 </template>
+
+<style scoped>
+.water-tab-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  align-self: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  background-color: var(--color-background);
+}
+</style>

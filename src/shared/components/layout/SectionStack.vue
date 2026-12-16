@@ -1,5 +1,5 @@
 <template>
-  <div class="grid gap-s-6">
+  <div class="grid">
     <slot />
   </div>
 </template>

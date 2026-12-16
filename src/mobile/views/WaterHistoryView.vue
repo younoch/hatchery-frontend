@@ -86,7 +86,13 @@ const organizationLoaded = ref(false)
 const organizationLoading = ref(false)
 const organizationErrorKey = ref<string | null>(null)
 const authorId = ref('all')
+const hasScrolled = ref(false)
 let organizationLoadToken = 0
+let scrollContainer: HTMLElement | null = null
+
+function updateScrollShadow(): void {
+  hasScrolled.value = (scrollContainer?.scrollTop ?? 0) > 0
+}
 
 const canReadOrganization = computed(
   () => auth.canUseOrganization && auth.hasPermission('reading:read-all')
@@ -357,6 +363,10 @@ async function confirmDelete() {
 
 // liveQuery re-runs when the readings table changes, so a new save shows up here at once.
 onMounted(() => {
+  scrollContainer = document.querySelector('main')
+  scrollContainer?.addEventListener('scroll', updateScrollShadow, { passive: true })
+  updateScrollShadow()
+
   const subscription = liveQuery(() => listReadings(userId)).subscribe({
     next: rows => {
       readings.value = rows
@@ -374,6 +384,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   unsubscribe?.()
   window.clearInterval(tickTimer)
+  scrollContainer?.removeEventListener('scroll', updateScrollShadow)
 })
 </script>
 
@@ -383,11 +394,14 @@ onBeforeUnmount(() => {
       <FieldGrid
         v-if="canReadOrganization"
         :cols="1"
-        class="author-filter-sticky z-10 bg-background"
+        :class="[
+          'author-filter-sticky z-10 bg-background transition-shadow',
+          { 'shadow-sm': hasScrolled },
+        ]"
       >
         <Field
           :label="t('dashboard.author')"
-          class="flex-row items-center gap-s-2"
+          class="flex-row items-center gap-s-2 mb-s-2"
           label-class="shrink-0"
           content-class="w-fit"
         >
@@ -534,6 +548,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .author-filter-sticky {
   position: sticky;
-  top: calc(var(--small-h) + var(--s-2) + var(--s-3) + var(--s-4));
+  /* The compact tab row plus its list and PageBody vertical padding. */
+  top: calc(var(--small-h) + var(--s-4));
 }
 </style>
