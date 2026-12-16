@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { InputHTMLAttributes } from 'vue'
 
-import { computed, useId } from 'vue'
+import { computed, useId, useSlots } from 'vue'
 
 import { cn } from '@/shared/lib/utils'
 
@@ -28,11 +28,13 @@ const props = withDefaults(
 )
 
 const generatedId = useId()
+const slots = useSlots()
 const fieldId = computed(() => props.id ?? generatedId)
 
 const inputClasses = computed(() =>
   cn(
-    'h-control w-full min-w-[0] bg-transparent px-s-3 text-body text-foreground placeholder:text-muted-foreground',
+    'h-control w-full min-w-[0] bg-transparent text-body text-foreground placeholder:text-muted-foreground',
+    slots.prefix ? 'pr-s-3' : 'px-s-3',
     props.inputClass
   )
 )

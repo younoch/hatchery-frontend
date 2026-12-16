@@ -92,7 +92,7 @@ const onSubmit = handleSubmit(async values => {
                 :aria-label="t('auth.login.username')" :placeholder="t('auth.login.usernamePlaceholder')"
                 :disabled="submitting" :invalid="hasError" :error-id="errorId" input-class="text-[1rem]">
                 <template #prefix>
-                  <User :size="18" aria-hidden="true" />
+                  <User :size="18" class="mr-s-2" aria-hidden="true" />
                 </template>
               </Input>
             </template>
@@ -103,7 +103,7 @@ const onSubmit = handleSubmit(async values => {
                 :aria-label="t('auth.login.password')" :placeholder="t('auth.login.passwordPlaceholder')"
                 :disabled="submitting" :invalid="hasError" :error-id="errorId" input-class="text-[1rem]">
                 <template #prefix>
-                  <Lock :size="18" aria-hidden="true" />
+                  <Lock :size="18" class="mr-s-2" aria-hidden="true" />
                 </template>
               </PasswordInput>
             </template>

@@ -16,21 +16,21 @@ export function fetchReadingsPage(options: { from: string; cursor?: string }) {
   return authedRequest({ path: `/readings?${query.toString()}`, schema: readingListSchema })
 }
 
-// One page of the organization's readings of a tank, oldest first (a chart wants that). Needs
-// `reading:read-all`. The same filters must be sent with every cursor.
+// One page of organization readings. Charts pass tank and ascending order; history passes a user
+// filter and descending order. Needs `reading:read-all`; every cursor uses the same filters.
 export function fetchOrganizationReadingsPage(options: {
-  tankId: string
-  from: Date
-  to: Date
+  tankId?: string
+  userId?: string
+  from?: Date
+  to?: Date
+  order?: 'asc' | 'desc'
   cursor?: string
 }) {
-  const query = new URLSearchParams({
-    tankId: options.tankId,
-    from: options.from.toISOString(),
-    to: options.to.toISOString(),
-    order: 'asc',
-    limit: '500',
-  })
+  const query = new URLSearchParams({ order: options.order ?? 'asc', limit: '500' })
+  if (options.tankId) query.set('tankId', options.tankId)
+  if (options.userId) query.set('userId', options.userId)
+  if (options.from) query.set('from', options.from.toISOString())
+  if (options.to) query.set('to', options.to.toISOString())
   if (options.cursor) query.set('cursor', options.cursor)
   return authedRequest({
     path: `/readings/organization?${query.toString()}`,

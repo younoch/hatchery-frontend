@@ -49,7 +49,7 @@ onBeforeUnmount(() => unsubscribe?.())
 
 <template>
   <div class="flex min-h-[100%] flex-col">
-    <PageBody>
+    <PageBody class="sticky top-0 z-20 bg-background">
       <Tabs v-model="tab" :items="items" />
     </PageBody>
 

@@ -9,6 +9,7 @@ import { useClearCache } from '@/shared/composables/useClearCache'
 import { useDeviceClass } from '@/shared/composables/useDeviceClass'
 import { useLogout } from '@/shared/composables/useLogout'
 import { useManagementEntries } from '@/shared/composables/useManagementEntries'
+import { useOnlineStatus } from '@/shared/composables/useOnlineStatus'
 import { usePwa } from '@/shared/composables/usePwa'
 
 defineProps<{ bottomOffset?: number }>()
@@ -16,6 +17,7 @@ defineProps<{ bottomOffset?: number }>()
 const { t } = useI18n()
 const { toggleDeviceClass } = useDeviceClass()
 const { offlineReady, canInstall, install } = usePwa()
+const { isOnline } = useOnlineStatus()
 const { requestLogout } = useLogout()
 const { requestClear } = useClearCache()
 const router = useRouter()
@@ -90,7 +92,7 @@ async function logout() {
         <ChevronRight :size="18" aria-hidden="true" class="shrink-0 text-muted-foreground" />
       </button>
 
-      <button type="button"
+      <button v-if="isOnline" type="button"
         class="flex h-control w-full items-center gap-s-3 px-s-3 text-start transition-colors hover:bg-muted active:bg-border focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
         @click="clearCache">
         <span

@@ -7399,7 +7399,7 @@
           "reading:create",
           "reading:read-all"
         ],
-        "description": "- `user:read`: List the users of the organization (GET /users)\n- `user:create`: Create a user with a temporary password (POST /users)\n- `user:write`: Change another user's role, name or active flag (PATCH /users/{id})\n- `user:reset-password`: Set a temporary password for a user and end the user's sessions (POST /users/{id}/reset-password)\n- `organization-role:write`: Change what a role may do in the organization (PATCH /organization-roles/{id})\n- `tank:create`: Create a tank (POST /tanks)\n- `tank:write`: Rename, activate or deactivate a tank (PATCH /tanks/{id})\n- `reading:create`: Record and sync water readings (POST /readings/sync)\n- `reading:read-all`: Reserved: see every reading of the organization (no endpoint uses it yet)",
+        "description": "- `user:read`: List the users of the organization (GET /users)\n- `user:create`: Create a user with a temporary password (POST /users)\n- `user:write`: Change another user's role, name or active flag (PATCH /users/{id})\n- `user:reset-password`: Set a temporary password for a user and end the user's sessions (POST /users/{id}/reset-password)\n- `organization-role:write`: Change what a role may do in the organization (PATCH /organization-roles/{id})\n- `tank:create`: Create a tank (POST /tanks)\n- `tank:write`: Rename, activate or deactivate a tank (PATCH /tanks/{id})\n- `reading:create`: Record and sync water readings (POST /readings/sync)\n- `reading:read-all`: See every live reading of the organization (GET /readings/organization, /organization/latest and GET /readings/{id} for other users)",
         "x-enumDescriptions": {
           "user:read": "List the users of the organization (GET /users)",
           "user:create": "Create a user with a temporary password (POST /users)",
@@ -7409,7 +7409,7 @@
           "tank:create": "Create a tank (POST /tanks)",
           "tank:write": "Rename, activate or deactivate a tank (PATCH /tanks/{id})",
           "reading:create": "Record and sync water readings (POST /readings/sync)",
-          "reading:read-all": "Reserved: see every reading of the organization (no endpoint uses it yet)"
+          "reading:read-all": "See every live reading of the organization (GET /readings/organization, /organization/latest and GET /readings/{id} for other users)"
         }
       },
       "RoleResponseDto": {

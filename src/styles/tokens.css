@@ -91,6 +91,20 @@ html[lang='bn'] {
   --color-danger: #C81E1E;
   --color-danger-soft: #FCE8E8;
 
+  /* Soft identity colors for created-by badges; independent of sync and reading-range states. */
+  --color-author-1-soft: #E0F2FE;
+  --color-author-1: #075985;
+  --color-author-2-soft: #F3E8FF;
+  --color-author-2: #6B21A8;
+  --color-author-3-soft: #CCFBF1;
+  --color-author-3: #115E59;
+  --color-author-4-soft: #E0E7FF;
+  --color-author-4: #3730A3;
+  --color-author-5-soft: #FCE7F3;
+  --color-author-5: #9D174D;
+  --color-author-6-soft: #E2E8F0;
+  --color-author-6: #334155;
+
   --color-neutral-50: #FAFAFA;
   --color-neutral-200: #E5E5E5;
   --color-neutral-900: #171717;

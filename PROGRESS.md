@@ -22,6 +22,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 | Step | What | Status |
 |---|---|---|
 | 27 | Verification pass (`VERIFICATION.md`, groups A to J; the five-day offline test is skipped and replaced by an overnight test, H5, and a storage check, H6) | in progress |
+| 38 | Water History: permission-gated organization readings, author filter and initials badge | in review |
 
 ## After the pilot
 
@@ -58,6 +59,7 @@ All pilot logic is built (code through Step 35). **Now: Step 27, the deep verifi
 - The server sets `editableUntil` (sync time plus 24 hours); the client never computes it. Edit and delete buttons show only on a synced reading whose `editableUntil` is more than 1 minute away by the estimated server time (`Date.now()` minus the clock skew).
 - `PATCH` needs `expectedUpdatedAt`. A 409 `stale_reading` keeps the typed values and shows the server's values. `edit_window_closed` marks the local window as past.
 - When the `readings` marker moves (corrections and deletes only, not new readings): fetch the last 30 days, apply `updatedAt` changes, remove local `synced` rows that are absent only after all pages arrived; never touch `pending`, `syncing` or `failed`.
+- Water History: users with `reading:read-all` see the organization's readings from the last 30 days online, with a server-side `userId` filter; own unsynced readings are included. The filter sits above the list. The author's badge uses the first initials of the first two name words; a one-word or missing name uses its first two characters (the username when the name is missing). Offline, show only the user's local readings and disable the organization filter; do not cache organization history.
 
 **Local copies of server data (free-plan server: ask as little as possible)**
 - Tanks, the organization's roles, the users and the organization dashboard are kept on the phone and shown at once. Online, when the last check is older than 10 minutes (a refresh button forces it), `GET /sync/state` is read and the list is fetched only when its marker differs (`tanks`, `organizationRoles`, `users`). The marker read before the fetch is stored with the list; a list is replaced only after every page arrived.
