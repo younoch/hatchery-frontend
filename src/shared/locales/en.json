@@ -102,6 +102,7 @@
     "userFields": {
       "nameTooLong": "Name must be at most 100 characters.",
       "phoneInvalid": "Enter a valid phone number.",
+      "phoneTooLong": "The phone number can have at most 32 characters.",
       "addressTooLong": "Address must be at most 200 characters."
     },
     "ph": {
@@ -182,7 +183,10 @@
       "submit": "Log in",
       "submitting": "Logging in…",
       "offlineNote": "Works offline — installable PWA",
-      "forgotHint": "Forgot password? Contact your administrator"
+      "forgotHint": "Forgot password? Contact your administrator",
+      "sessionEndedRevoked": "You were logged out. This account was probably used on another device, or the connection dropped while the session was being renewed. Please log in again.",
+      "sessionEndedOther": "Your session ended. Please log in again.",
+      "sessionEndedDetail": "Reason code: {code}, {time}"
     },
     "changePassword": {
       "title": "Set a new password",

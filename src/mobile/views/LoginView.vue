@@ -9,6 +9,7 @@ import { useForm } from 'vee-validate'
 import Button from '@/shared/components/ui/Button.vue'
 import Card from '@/shared/components/Card.vue'
 import ErrorBanner from '@/shared/components/ErrorBanner.vue'
+import NoticeBanner from '@/shared/components/layout/NoticeBanner.vue'
 import Field from '@/shared/components/ui/Field.vue'
 import Input from '@/shared/components/ui/Input.vue'
 import PasswordInput from '@/shared/components/ui/PasswordInput.vue'
@@ -17,12 +18,14 @@ import PageBody from '@/shared/components/layout/PageBody.vue'
 import ServerWakingBanner from '@/shared/components/ServerWakingBanner.vue'
 import { ApiError } from '@/shared/api/apiError'
 import { errorMessageKey } from '@/shared/api/errorKey'
+import { formatReadingTime } from '@/shared/lib/datetime'
+import { clearSessionEnd, readSessionEnd } from '@/shared/lib/sessionEnd'
 import { safeRedirect } from '@/shared/lib/safeRedirect'
 import { landingPath } from '@/shared/lib/landing'
 import { loginFormSchema } from '@/shared/schemas/login.schema'
 import { useAuthStore } from '@/shared/stores/authStore'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
@@ -39,6 +42,23 @@ const [password] = defineField('password', config)
 const submitting = ref(false)
 const errorKey = ref<string | null>(null)
 
+// Why the last session ended, if it was ended for the user (the refresh was refused). The code
+// is shown small so that it can be quoted to the backend.
+const sessionEnd = readSessionEnd()
+const sessionEndText = sessionEnd
+  ? t(
+      sessionEnd.code === 'session_revoked'
+        ? 'auth.login.sessionEndedRevoked'
+        : 'auth.login.sessionEndedOther'
+    )
+  : ''
+const sessionEndDetail = sessionEnd
+  ? t('auth.login.sessionEndedDetail', {
+      code: sessionEnd.code,
+      time: formatReadingTime(sessionEnd.at, locale.value),
+    })
+  : ''
+
 // The app starts without waiting for the server (Step 37). If the server then confirms a valid
 // session (for example a user who still has to change the password and reloaded the page), the
 // login page leaves by itself; a login typed by hand does its own redirect.
@@ -46,6 +66,7 @@ watch(
   () => auth.status,
   status => {
     if (status === 'authenticated' && !submitting.value) {
+      clearSessionEnd()
       void router.replace(safeRedirect(route.query.redirect, landingPath(auth.user?.isSuperAdmin)))
     }
   }
@@ -56,6 +77,7 @@ const onSubmit = handleSubmit(async values => {
   submitting.value = true
   try {
     await auth.login(values)
+    clearSessionEnd()
     await router.replace(safeRedirect(route.query.redirect, landingPath(auth.user?.isSuperAdmin)))
   } catch (error) {
     // Anything that is not an ApiError is a bug: let the global handler report it.
@@ -72,6 +94,10 @@ const onSubmit = handleSubmit(async values => {
     <PageBody class="flex flex-1 flex-col">
       <div class="flex flex-1 flex-col items-center justify-center gap-s-4">
       <ServerWakingBanner class="w-full" />
+      <NoticeBanner v-if="sessionEnd" class="w-full">
+        {{ sessionEndText }}
+        <span class="block">{{ sessionEndDetail }}</span>
+      </NoticeBanner>
       <Card pad="roomy" class="w-full max-w-[24rem]">
         <FieldGrid :cols="1">
           <div class="flex flex-col items-center gap-s-2">

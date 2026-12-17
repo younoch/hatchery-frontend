@@ -48,6 +48,7 @@ export function errorMessageKey(error: ApiError): string {
 // The same code means something else by field (a password is too short, a name too long).
 const FIELD_CODE_KEYS: Partial<Record<string, string>> = {
   'name:too_long': 'api.errors.name_too_long',
+  'phone:invalid_format': 'validation.userFields.phoneInvalid',
 }
 
 // The message for one field error of a form (`errors[]` of a 400 validation_failed).

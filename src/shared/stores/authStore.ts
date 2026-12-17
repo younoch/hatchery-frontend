@@ -2,9 +2,15 @@ import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { ApiError } from '@/shared/api/apiError'
 import { httpAuthAdapter } from '@/shared/api/httpAuthAdapter'
-import { getAccessToken, refreshSession, setAccessToken } from '@/shared/api/sessionManager'
+import {
+  getAccessToken,
+  refreshSession,
+  setAccessToken,
+  takeRefreshFailure,
+} from '@/shared/api/sessionManager'
 import type { AuthUser, ChangePasswordInput, LoginCredentials } from '@/shared/schemas/auth.schema'
 import type { LocalSession } from '@/shared/storage/db'
+import { recordSessionEnd } from '@/shared/lib/sessionEnd'
 import { clearAllLocalData } from '@/shared/storage/localData'
 import { useRoleStore } from '@/shared/stores/roleStore'
 import { useUserStore } from '@/shared/stores/userStore'
@@ -52,6 +58,10 @@ export const useAuthStore = defineStore('auth', () => {
   // next user starts from nothing. Used by logout and by a forced logout (the session ended or
   // the user is inactive): unsent readings are lost, by decision.
   async function clearSession(): Promise<void> {
+    // A signed-in user whose refresh was refused is told why on the login page. A voluntary
+    // logout, and the quiet start without a session, record nothing.
+    const failure = takeRefreshFailure()
+    if (status.value === 'authenticated' && failure !== null) recordSessionEnd(failure)
     setAccessToken(null)
     user.value = null
     status.value = 'anonymous'
