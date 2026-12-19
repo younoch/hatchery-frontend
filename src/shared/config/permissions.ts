@@ -1,6 +1,5 @@
 // The organization-level permission keys the role screen shows (OrgPermissionKey in openapi.json),
-// in the order they are listed. `reading:read-all` is reserved and no endpoint uses it yet, so it
-// is not shown. The labels are in the locale files under `permission.*`.
+// in the order they are listed. The labels are in the locale files under `permission.*`.
 export const ORG_PERMISSIONS = [
   { key: 'user:read', labelKey: 'permission.userRead' },
   { key: 'user:create', labelKey: 'permission.userCreate' },
@@ -11,6 +10,10 @@ export const ORG_PERMISSIONS = [
   { key: 'organization-role:write', labelKey: 'permission.organizationRoleWrite' },
   { key: 'reading:create', labelKey: 'permission.readingCreate' },
   { key: 'reading:read-all', labelKey: 'permission.readingReadAll' },
+  { key: 'batch:read', labelKey: 'permission.batchRead' },
+  { key: 'batch:write', labelKey: 'permission.batchWrite' },
+  { key: 'batch-event:create', labelKey: 'permission.batchEventCreate' },
+  { key: 'batch:sale', labelKey: 'permission.batchSale' },
 ] as const
 
 const SHOWN = new Set<string>(ORG_PERMISSIONS.map(item => item.key))

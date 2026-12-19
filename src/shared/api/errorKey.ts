@@ -21,6 +21,15 @@ const CODE_KEYS: Partial<Record<string, string>> = {
   not_author: 'api.errors.not_author',
   stale_reading: 'api.errors.stale_reading',
   reading_not_found: 'api.errors.reading_not_found',
+  batch_not_found: 'api.errors.batch_not_found',
+  assignment_not_found: 'api.errors.assignment_not_found',
+  event_not_found: 'api.errors.event_not_found',
+  code_taken: 'api.errors.code_taken',
+  tank_occupied: 'api.errors.tank_occupied',
+  batch_closed: 'api.errors.batch_closed',
+  stale_batch: 'api.errors.stale_batch',
+  stale_assignment: 'api.errors.stale_assignment',
+  stale_event: 'api.errors.stale_event',
 }
 
 // Fallback when the code has no message of its own: the kind decides.

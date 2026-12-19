@@ -238,7 +238,16 @@
       "edit_window_closed": "The time to correct this reading is over.",
       "not_author": "Only the person who recorded a reading can correct it.",
       "stale_reading": "This reading was changed on another phone. Check the current values.",
-      "reading_not_found": "This reading no longer exists."
+      "reading_not_found": "This reading no longer exists.",
+      "batch_not_found": "This batch no longer exists.",
+      "assignment_not_found": "This tank assignment no longer exists.",
+      "event_not_found": "This entry no longer exists.",
+      "code_taken": "A batch with this code already exists.",
+      "tank_occupied": "This tank already has a batch in this period.",
+      "batch_closed": "This batch is closed, so this change is not allowed.",
+      "stale_batch": "This batch was changed on another device. Check the current values.",
+      "stale_assignment": "This tank assignment was changed on another device. Check the current values.",
+      "stale_event": "This entry was changed on another device. Check the current values."
     }
   },
   "dashboard": {
@@ -261,7 +270,11 @@
     "tankWrite": "Rename, activate or deactivate a tank",
     "organizationRoleWrite": "Change what a role may do",
     "readingCreate": "Record and send water readings",
-    "readingReadAll": "See everybody's readings in the organization (on the dashboard)"
+    "readingReadAll": "See everybody's readings in the organization (on the dashboard)",
+    "batchRead": "See batches, their timeline and their water readings",
+    "batchWrite": "Create, edit, close and reopen batches, move them between tanks, and delete any timeline entry",
+    "batchEventCreate": "Add notes, stage changes and count updates to a batch",
+    "batchSale": "Record sales of a batch"
   },
   "manage": {
     "title": "Management",
