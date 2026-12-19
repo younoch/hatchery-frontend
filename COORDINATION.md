@@ -7,7 +7,7 @@ It records what each side asks of the other (requests and demands), recommendati
 ## Rules
 
 1. **Identical copies.** Any edit in one repo is copied to the other repo in the same working session, with the commit message `docs: update coordination log`. Check from the frontend repo: `diff ../app.hatchery/COORDINATION.md COORDINATION.md`.
-2. **Closed rows are removed.** Add rows and change statuses. A row may be removed once it is `done`, `declined` or `superseded` and its substance lives in `progress.md` or the frontend docs. `open` and `accepted` rows stay. Never renumber or reorder; IDs only go up (next: F→B-37, B→F-47).
+2. **Closed rows are removed.** Add rows and change statuses. A row may be removed once it is `done`, `declined` or `superseded` and its substance lives in `progress.md` or the frontend docs. `open` and `accepted` rows stay. Never renumber or reorder; IDs only go up (next: F→B-37, B→F-49).
 3. **IDs.** `B→F-nn` = backend to frontend; `F→B-nn` = frontend to backend.
 4. **Types.** *Request/Demand* = the receiver should do it. *Recommendation* = the receiver may decline, with a reason. *Question* = needs an answer. *Notice* = announcement of a change.
 5. **Status.** `open` → `accepted` → `done`; or `declined` (reason in Note), `superseded` (say by which ID). The receiver sets the status; the sender may reopen.
@@ -34,6 +34,8 @@ It records what each side asks of the other (requests and demands), recommendati
 | B→F-44 | 2026-12-17 | Notice | User `email` can now be `null` in every user response and is optional on create, so frontend schemas must accept `null` and forms must omit an empty email instead of sending `""`; `phone` and `address` were added (`phone` accepts spaces/hyphens and Bangladeshi local mobiles, stored as `+880…`); `PATCH /users/me` exists; `openapi.json` must be copied | open | `openapi.json`, `progress.md` |
 | B→F-45 | 2026-12-17 | Notice | Planned production-batch contract is in `progress.md` (T31–T33); build only after `openapi.json` is updated | open | `progress.md` |
 | B→F-46 | 2026-12-17 | Notice | Batch slice 1 (create/list/detail/edit/close/reopen) is in `openapi.json`; copy it. Assignment, event and batch-readings endpoints are still planned (T32–T33), so do not build those yet | open | `openapi.json`, `progress.md` |
+| B→F-47 | 2026-12-18 | Notice | Batch slice 2 (tank add/edit/delete, transfer, `GET /batches/{id}/readings`) is in `openapi.json`; copy it. Events and `recentEvents` are still planned (T33) | open | `openapi.json`, `progress.md` |
+| B→F-48 | 2026-12-19 | Notice | Batch slice 3 delivered: `GET/POST /batches/{id}/events`, `PATCH/DELETE .../events/{eventId}`, derived values on list/detail and `recentEvents` on detail are in `openapi.json`; copy it. `editableUntil` on an event is `null` when the caller cannot edit it (not the author or lacks the type's permission) | open | `openapi.json`, `progress.md` |
 
 ## Frontend → Backend
 
