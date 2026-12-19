@@ -170,6 +170,35 @@
         ]
       }
     },
+    "/live": {
+      "get": {
+        "operationId": "LiveController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "The process is alive",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "success": true,
+                    "statusCode": 200,
+                    "data": {
+                      "status": "ok"
+                    },
+                    "timestamp": "2026-12-19T00:00:00.000Z"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Liveness check (no dependencies)",
+        "tags": [
+          "Health"
+        ]
+      }
+    },
     "/auth/login": {
       "post": {
         "operationId": "AuthController_login",
