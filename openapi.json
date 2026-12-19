@@ -8452,7 +8452,131 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CreateBatchEventDto"
+                "discriminator": {
+                  "propertyName": "type"
+                },
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "type",
+                      "occurredAt",
+                      "payload"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Client UUID; also the idempotency key"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "note"
+                        ]
+                      },
+                      "occurredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO 8601 with a time zone; not before 2020-01-01, not beyond the future tolerance and not before the batch start"
+                      },
+                      "payload": {
+                        "$ref": "#/components/schemas/NoteEventPayloadDto"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "type",
+                      "occurredAt",
+                      "payload"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Client UUID; also the idempotency key"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "stage_change"
+                        ]
+                      },
+                      "occurredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO 8601 with a time zone; not before 2020-01-01, not beyond the future tolerance and not before the batch start"
+                      },
+                      "payload": {
+                        "$ref": "#/components/schemas/StageChangeEventPayloadDto"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "type",
+                      "occurredAt",
+                      "payload"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Client UUID; also the idempotency key"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "count_update"
+                        ]
+                      },
+                      "occurredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO 8601 with a time zone; not before 2020-01-01, not beyond the future tolerance and not before the batch start"
+                      },
+                      "payload": {
+                        "$ref": "#/components/schemas/CountUpdateEventPayloadDto"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "type",
+                      "occurredAt",
+                      "payload"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "description": "Client UUID; also the idempotency key"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "sale"
+                        ]
+                      },
+                      "occurredAt": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "ISO 8601 with a time zone; not before 2020-01-01, not beyond the future tolerance and not before the batch start"
+                      },
+                      "payload": {
+                        "$ref": "#/components/schemas/SaleEventPayloadDto"
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -8725,7 +8849,39 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/UpdateBatchEventDto"
+                "type": "object",
+                "required": [
+                  "expectedUpdatedAt"
+                ],
+                "properties": {
+                  "occurredAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "ISO 8601 with a time zone; same bounds as on create; at least one of occurredAt or payload is required"
+                  },
+                  "payload": {
+                    "description": "Validated against the stored type; the type can never change. Send the whole payload, not a patch",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/NoteEventPayloadDto"
+                      },
+                      {
+                        "$ref": "#/components/schemas/StageChangeEventPayloadDto"
+                      },
+                      {
+                        "$ref": "#/components/schemas/CountUpdateEventPayloadDto"
+                      },
+                      {
+                        "$ref": "#/components/schemas/SaleEventPayloadDto"
+                      }
+                    ]
+                  },
+                  "expectedUpdatedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "The updatedAt of the event as last read; a mismatch answers 409 stale_event"
+                  }
+                }
               }
             }
           }
@@ -12062,6 +12218,83 @@
           "updatedAt"
         ]
       },
+      "NoteEventPayloadDto": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "example": "First feeding done"
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "StageChangeEventPayloadDto": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": [
+              "nauplius",
+              "zoea",
+              "mysis",
+              "pl",
+              "other"
+            ],
+            "example": "zoea"
+          }
+        },
+        "required": [
+          "stage"
+        ]
+      },
+      "CountUpdateEventPayloadDto": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "example": 50000
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "sample",
+              "estimate",
+              "harvest"
+            ],
+            "example": "sample"
+          }
+        },
+        "required": [
+          "count",
+          "method"
+        ]
+      },
+      "SaleEventPayloadDto": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000000000,
+            "example": 2000
+          },
+          "buyer": {
+            "type": "string",
+            "maxLength": 100,
+            "example": "Local buyer",
+            "description": "Optional; trimmed, empty becomes absent"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
       "BatchEventResponseDto": {
         "type": "object",
         "properties": {
@@ -12085,9 +12318,21 @@
             "description": "UTC; not before the batch start"
           },
           "payload": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Per type: note {text}; stage_change {stage}; count_update {count, method}; sale {count, buyer?}",
+            "description": "Which schema applies is decided by the sibling `type` field: note, stage_change, count_update or sale",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/NoteEventPayloadDto"
+              },
+              {
+                "$ref": "#/components/schemas/StageChangeEventPayloadDto"
+              },
+              {
+                "$ref": "#/components/schemas/CountUpdateEventPayloadDto"
+              },
+              {
+                "$ref": "#/components/schemas/SaleEventPayloadDto"
+              }
+            ],
             "example": {
               "text": "First feeding done"
             }
@@ -12281,6 +12526,7 @@
           "initialCount": {
             "type": "number",
             "minimum": 1,
+            "maximum": 1000000000,
             "example": 50000
           },
           "initialStage": {
@@ -12339,7 +12585,8 @@
           },
           "initialCount": {
             "type": "number",
-            "minimum": 1
+            "minimum": 1,
+            "maximum": 1000000000
           },
           "initialStage": {
             "type": "string",
@@ -12611,70 +12858,6 @@
         "required": [
           "status",
           "event"
-        ]
-      },
-      "CreateBatchEventDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "Client UUID; also the idempotency key",
-            "format": "uuid"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "note",
-              "stage_change",
-              "count_update",
-              "sale"
-            ],
-            "example": "note"
-          },
-          "occurredAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-12-05T00:00:00.000Z",
-            "description": "ISO 8601 with a time zone; not before 2020-01-01, not beyond the future tolerance and not before the batch start"
-          },
-          "payload": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Per type: note {text}; stage_change {stage}; count_update {count, method}; sale {count, buyer?}",
-            "example": {
-              "text": "First feeding done"
-            }
-          }
-        },
-        "required": [
-          "id",
-          "type",
-          "occurredAt",
-          "payload"
-        ]
-      },
-      "UpdateBatchEventDto": {
-        "type": "object",
-        "properties": {
-          "occurredAt": {
-            "type": "string",
-            "format": "date-time",
-            "example": "2026-12-06T00:00:00.000Z",
-            "description": "ISO 8601 with a time zone; same bounds as on create; the type can never change"
-          },
-          "payload": {
-            "type": "object",
-            "additionalProperties": true,
-            "description": "Validated against the stored type; send the whole payload, not a patch"
-          },
-          "expectedUpdatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "description": "The updatedAt of the event as last read; a mismatch answers 409 stale_event"
-          }
-        },
-        "required": [
-          "expectedUpdatedAt"
         ]
       },
       "SyncResultDto": {
