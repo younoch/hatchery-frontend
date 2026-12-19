@@ -12,7 +12,7 @@
       if (navigator.onLine) {
         window.__serverWakeSent = true
         window.__serverWakeStartedAt = performance.now()
-        window.__serverWakePromise = fetch('%VITE_API_URL%/health', {
+        window.__serverWakePromise = fetch('%VITE_API_URL%/live', {
           credentials: 'include',
         }).then(
           response => response.ok,
